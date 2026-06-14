@@ -1,0 +1,15 @@
+{% load humanize %}
+{% comment %}Summary card for one regime. `r` = result, `recommended` = winning regime.{% endcomment %}
+<div class="rounded-2xl border bg-white p-4 dark:bg-slate-900
+  {% if r.regime == recommended %}border-emerald-300 ring-1 ring-emerald-200 dark:border-emerald-800{% else %}border-slate-200 dark:border-slate-800{% endif %}">
+  <p class="text-xs font-semibold uppercase tracking-wide text-slate-400 capitalize">{{ r.regime }} Regime</p>
+  <p class="mt-1 text-2xl font-bold tabular-nums">₹{{ r.total_tax|floatformat:0|intcomma }}</p>
+  <p class="text-xs text-slate-400">Effective rate {{ r.effective_rate_percent }}%</p>
+  <dl class="mt-3 space-y-1 text-xs">
+    <div class="flex justify-between"><dt class="text-slate-500">Taxable income</dt><dd class="tabular-nums">₹{{ r.taxable_income|floatformat:0|intcomma }}</dd></div>
+    <div class="flex justify-between"><dt class="text-slate-500">Tax before rebate</dt><dd class="tabular-nums">₹{{ r.tax_before_rebate|floatformat:0|intcomma }}</dd></div>
+    <div class="flex justify-between"><dt class="text-slate-500">Rebate 87A</dt><dd class="tabular-nums">-₹{{ r.rebate_87a|floatformat:0|intcomma }}</dd></div>
+    <div class="flex justify-between"><dt class="text-slate-500">Surcharge</dt><dd class="tabular-nums">₹{{ r.surcharge|floatformat:0|intcomma }}</dd></div>
+    <div class="flex justify-between"><dt class="text-slate-500">Cess</dt><dd class="tabular-nums">₹{{ r.cess|floatformat:0|intcomma }}</dd></div>
+  </dl>
+</div>

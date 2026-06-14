@@ -1,0 +1,14 @@
+-r base.txt
+
+# ---- Testing ----
+pytest==8.3.4
+pytest-django==4.9.0
+pytest-cov==6.0.0
+factory-boy==3.3.1
+freezegun==1.5.1
+
+# ---- Tooling ----
+ruff==0.8.4
+mypy==1.14.0
+django-stubs==5.1.1
+django-debug-toolbar==4.4.6

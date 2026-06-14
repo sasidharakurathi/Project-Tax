@@ -1,0 +1,33 @@
+# ---- Core framework ----
+Django==5.1.4
+djangorestframework==3.15.2
+django-environ==0.11.2
+
+# ---- Async / background jobs ----
+celery==5.4.0
+redis==5.2.1
+django-celery-beat==2.7.0
+
+# ---- Data processing ----
+pandas==2.2.3
+polars==1.17.1
+numpy==2.2.1
+openpyxl==3.1.5
+pypdf==5.1.0
+pydantic==2.10.4
+
+# ---- Auth & security ----
+django-allauth==65.3.1
+django-otp==1.5.4
+qrcode==8.0
+argon2-cffi==23.1.0
+
+# ---- Frontend helpers ----
+django-htmx==1.21.0
+whitenoise==6.8.2
+
+# ---- Local AI / RAG (optional at runtime) ----
+# Installed lazily; the AI layer degrades gracefully if these are absent.
+# ollama==0.4.4
+# chromadb==0.5.23
+# sentence-transformers==3.3.1

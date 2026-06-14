@@ -1,0 +1,9 @@
+<div>
+  <label class="block text-xs font-medium text-slate-500">{{ label }}</label>
+  <div class="relative mt-1">
+    <span class="pointer-events-none absolute left-3 top-2 text-sm text-slate-400">₹</span>
+    <input type="text" inputmode="numeric" name="{{ name }}" value="{{ value|default:'' }}"
+           placeholder="0"
+           class="w-full rounded-lg border-slate-300 bg-white py-2 pl-7 pr-3 text-sm tabular-nums dark:border-slate-700 dark:bg-slate-800">
+  </div>
+</div>

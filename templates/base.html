@@ -1,0 +1,54 @@
+{% load static humanize %}
+<!DOCTYPE html>
+<html lang="en" class="h-full" x-data="{ dark: (localStorage.theme === 'dark') }" :class="{ 'dark': dark }">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}TaxPilot AI{% endblock %}</title>
+  <!-- Dev CDN stack. Production uses a Tailwind build + bundled JS (see roadmap). -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script src="https://unpkg.com/htmx.org@2.0.3"></script>
+  <style>
+    [x-cloak] { display: none !important; }
+    body { font-feature-settings: "tnum"; }
+  </style>
+</head>
+<body class="h-full bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased">
+  <div class="min-h-full">
+    <!-- Sidebar / topbar -->
+    <header class="sticky top-0 z-20 border-b border-slate-200 bg-white/80 backdrop-blur dark:border-slate-800 dark:bg-slate-900/80">
+      <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
+        <a href="/" class="flex items-center gap-2 font-semibold tracking-tight">
+          <span class="grid h-8 w-8 place-items-center rounded-lg bg-indigo-600 text-white">₹</span>
+          <span class="text-lg">TaxPilot <span class="text-indigo-600 dark:text-indigo-400">AI</span></span>
+        </a>
+        <nav class="hidden items-center gap-1 text-sm md:flex">
+          <a href="/" class="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800">Dashboard</a>
+          <a href="/tax/calculator/" class="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800">Tax Calculator</a>
+          <a href="/admin/" class="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800">Admin</a>
+        </nav>
+        <div class="flex items-center gap-2">
+          <button @click="dark = !dark; localStorage.theme = dark ? 'dark' : 'light'"
+                  class="rounded-lg border border-slate-200 p-2 text-sm dark:border-slate-700"
+                  title="Toggle theme">
+            <span x-show="!dark">🌙</span><span x-show="dark" x-cloak>☀️</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-7xl px-4 py-6">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="mx-auto max-w-7xl px-4 py-8 text-xs text-slate-400">
+      TaxPilot AI — runs entirely on your machine. Figures are estimates; verify
+      against the latest CBDT notifications before filing. Not a substitute for a
+      registered tax professional.
+    </footer>
+  </div>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

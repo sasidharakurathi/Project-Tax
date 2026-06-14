@@ -1,0 +1,27 @@
+{% load humanize %}
+{% comment %}Explainable regime comparison returned to the HTMX target.{% endcomment %}
+
+<!-- Recommendation banner -->
+<div class="mb-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 dark:border-emerald-900 dark:bg-emerald-950/40">
+  <p class="text-sm text-emerald-700 dark:text-emerald-300">Recommended for you</p>
+  <p class="mt-1 text-2xl font-bold capitalize text-emerald-800 dark:text-emerald-200">
+    {{ comparison.recommended_regime }} Regime
+  </p>
+  <p class="mt-1 text-sm text-emerald-700/80 dark:text-emerald-300/80">
+    You save <span class="font-semibold">₹{{ comparison.savings|floatformat:0|intcomma }}</span>
+    versus the other regime.
+  </p>
+</div>
+
+<!-- Side-by-side totals -->
+<div class="grid grid-cols-2 gap-4">
+  {% include "taxengine/_regime_card.html" with r=comparison.old recommended=comparison.recommended_regime %}
+  {% include "taxengine/_regime_card.html" with r=comparison.new recommended=comparison.recommended_regime %}
+</div>
+
+<!-- Explainable breakdown for the recommended regime -->
+{% if comparison.recommended_regime == "new" %}
+  {% include "taxengine/_breakdown.html" with result=comparison.new %}
+{% else %}
+  {% include "taxengine/_breakdown.html" with result=comparison.old %}
+{% endif %}

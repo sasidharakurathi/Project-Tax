@@ -1,0 +1,6 @@
+-r base.txt
+
+# ---- Production server & DB ----
+gunicorn==23.0.0
+psycopg[binary]==3.2.3
+sentry-sdk==2.19.2

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Tax Calculator — TaxPilot AI{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+  <h1 class="text-2xl font-bold tracking-tight">Tax Calculator &amp; What-If Simulator</h1>
+  <p class="text-sm text-slate-500 dark:text-slate-400">
+    Compares the Old vs New regime and explains every rupee — formula, Act
+    section, and source. Edit any field to model a scenario instantly.
+  </p>
+</div>
+
+<div class="grid gap-6 lg:grid-cols-5">
+  <!-- Inputs -->
+  <form class="lg:col-span-2 space-y-4 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+        hx-post="/tax/calculate/" hx-target="#result" hx-swap="innerHTML"
+        hx-trigger="submit, change delay:400ms">
+    {% csrf_token %}
+    <div>
+      <label class="block text-xs font-medium text-slate-500">Financial Year</label>
+      <select name="financial_year" class="mt-1 w-full rounded-lg border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800">
+        <option value="2025-26" {% if financial_year == "2025-26" %}selected{% endif %}>FY 2025-26 (AY 2026-27)</option>
+        <option value="2024-25" {% if financial_year == "2024-25" %}selected{% endif %}>FY 2024-25 (AY 2025-26)</option>
+      </select>
+    </div>
+
+    {% include "taxengine/_field.html" with name="gross_salary" label="Gross Salary (annual)" %}
+    {% include "taxengine/_field.html" with name="professional_receipts" label="Professional / Freelance Receipts" %}
+
+    <label class="flex items-center gap-2 text-sm">
+      <input type="checkbox" name="use_44ada" class="rounded border-slate-300">
+      Use presumptive taxation u/s 44ADA (50%)
+    </label>
+
+    {% include "taxengine/_field.html" with name="other_income" label="Other Income (interest, etc.)" %}
+
+    <div class="border-t border-slate-100 pt-3 dark:border-slate-800">
+      <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">Deductions (Old regime)</p>
+      {% include "taxengine/_field.html" with name="ded_80c" label="80C (PPF, ELSS, EPF…)" %}
+      {% include "taxengine/_field.html" with name="ded_80d" label="80D (Health insurance)" %}
+      {% include "taxengine/_field.html" with name="ded_80ccd1b" label="80CCD(1B) (NPS)" %}
+      {% include "taxengine/_field.html" with name="ded_24b" label="24(b) (Home loan interest)" %}
+      {% include "taxengine/_field.html" with name="employer_nps" label="80CCD(2) Employer NPS (both regimes)" %}
+    </div>
+
+    <button type="submit" class="w-full rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-indigo-500">
+      Calculate
+    </button>
+  </form>
+
+  <!-- Result -->
+  <div id="result" class="lg:col-span-3">
+    <div class="grid h-full place-items-center rounded-2xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-400 dark:border-slate-700">
+      Enter your income and press <span class="mx-1 font-medium">Calculate</span> to see the explained breakdown.
+    </div>
+  </div>
+</div>
+{% endblock %}
