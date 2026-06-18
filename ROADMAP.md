@@ -18,14 +18,27 @@ phase is a shippable vertical slice that keeps the app runnable.
 - [x] Dashboard overview + HTMX What-If calculator with full breakdown
 - [x] Admin for all tax-rule tables; unit tests; Docker/Compose/Nginx
 
-## Phase 1 — Document Ingestion & Bookkeeping
-- [ ] `documents` app: secure upload, virus/type checks, storage, audit
-- [ ] Parsers: PDF (pypdf), Excel/CSV (openpyxl/pandas/polars), OCR fallback
-- [ ] Bank-statement engine: SBI + generic Indian banks → date, description,
-      debit/credit, balance, UTR/ref, merchant
-- [ ] Transaction model + rule-based + ML-assisted categorisation, manual
-      correction loop that improves the model
-- [ ] Form 16 / 26AS / AIS / TIS extractors
+## Phase 1 — Document Ingestion & Bookkeeping ✅ (done)
+- [x] `documents` app: secure upload (PDF/CSV/XLSX, 20 MB cap), type validation,
+      storage (`media/documents/<user_id>/`), audit log on every upload
+- [x] `DocumentStatus` pipeline (pending → processing → done/failed) with
+      HTMX polling badge so the UI self-updates without a refresh
+- [x] Bank-statement CSV/XLSX parser: auto-detects SBI, HDFC, ICICI, Axis,
+      Kotak; generic fallback by header keyword scan; handles comma-formatted
+      amounts, multiple date formats, UTF-8/cp1252/latin-1 encodings
+- [x] PDF text extraction for Form 16, Form 26AS, AIS (structured parsing Phase 2)
+- [x] `banking` app: `BankAccount`, `BankTransaction`, `TransactionCategory`,
+      `CategorizationRule` models
+- [x] Idempotent importer (re-upload of same statement skips duplicates)
+- [x] Rule-based categorizer: 31 seeded patterns covering Indian salary, SIP,
+      LIC, IRCTC, EMI, advance tax, GST, Zomato/Swiggy, etc.; match_count
+      feedback loop; manual override marks `is_categorized_manually`
+- [x] `seed_categories` management command (29 categories, 31 rules)
+- [x] Transaction list UI: HTMX-filtered by FY/type/category/keyword,
+      inline category picker (dropdown per row, saves with HTMX POST)
+- [x] Dashboard wired to real banking totals (salary, freelance, other income,
+      expenses, net savings, tax estimate from engine, health score)
+- [x] Missing-documents widget reflects actually uploaded + processed files
 
 ## Phase 2 — Income, Expenses, Investments
 - [ ] `income`: salary records, freelance income, `clients`, `invoices`

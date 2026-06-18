@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Upload Document — TaxPilot AI{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-xl">
+  <div class="mb-6">
+    <h1 class="text-2xl font-bold tracking-tight">Upload Document</h1>
+    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+      Bank statements (CSV/XLSX) are auto-parsed into transactions. Form 16 / 26AS / AIS / TIS use PDF.
+    </p>
+  </div>
+
+  <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <form id="upload-form"
+          method="post"
+          enctype="multipart/form-data"
+          action="{% url 'documents:upload' %}"
+          hx-post="{% url 'documents:upload' %}"
+          hx-target="#upload-result"
+          hx-encoding="multipart/form-data">
+      {% csrf_token %}
+
+      {% if form.errors %}
+      <div class="mb-4 rounded-xl bg-rose-50 p-3 text-sm text-rose-700 dark:bg-rose-900/30 dark:text-rose-400">
+        {% for field in form %}{% for err in field.errors %}<p>{{ err }}</p>{% endfor %}{% endfor %}
+        {% for err in form.non_field_errors %}<p>{{ err }}</p>{% endfor %}
+      </div>
+      {% endif %}
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">
+            {{ form.file.label }}
+          </label>
+          <div class="mt-1">
+            {{ form.file }}
+          </div>
+          <p class="mt-1 text-xs text-slate-400">{{ form.file.help_text }}</p>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">
+            {{ form.doc_type.label }}
+          </label>
+          <div class="mt-1">
+            {{ form.doc_type }}
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">
+            {{ form.financial_year.label }}
+          </label>
+          <div class="mt-1">
+            {{ form.financial_year }}
+          </div>
+          <p class="mt-1 text-xs text-slate-400">{{ form.financial_year.help_text }}</p>
+        </div>
+      </div>
+
+      <div class="mt-6 flex items-center gap-3">
+        <button type="submit"
+                class="rounded-xl bg-indigo-600 px-5 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-500">
+          Upload &amp; Process
+        </button>
+        <a href="{% url 'documents:list' %}" class="text-sm text-slate-500 hover:text-slate-700 dark:hover:text-slate-300">
+          Cancel
+        </a>
+      </div>
+    </form>
+
+    <div id="upload-result" class="mt-4"></div>
+  </div>
+
+  <div class="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-400">
+    <p class="font-medium text-slate-700 dark:text-slate-300">Supported formats</p>
+    <ul class="mt-2 list-inside list-disc space-y-1">
+      <li><strong>Bank statements (CSV/XLSX):</strong> SBI, HDFC, ICICI, Axis, Kotak — auto-detected</li>
+      <li><strong>Form 16 (PDF):</strong> text extracted for review; structured parsing in Phase 2</li>
+      <li><strong>Form 26AS / AIS / TIS (PDF):</strong> text extracted; structured parsing in Phase 2</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

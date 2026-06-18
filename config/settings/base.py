@@ -51,10 +51,11 @@ LOCAL_APPS = [
     "apps.accounts",      # users, tax profiles, RBAC
     "apps.taxengine",     # configurable, DB-driven tax rules + calculations
     "apps.dashboard",     # financial-year overview UI
-    # Future bounded contexts (scaffolded incrementally):
-    # "apps.banking", "apps.income", "apps.expenses", "apps.investments",
-    # "apps.gst", "apps.documents", "apps.compliance", "apps.aiassistant",
-    # "apps.reports",
+    "apps.documents",     # Phase 1: document upload + parsing pipeline
+    "apps.banking",       # Phase 1: bank accounts, transactions, categorisation
+    # Future bounded contexts:
+    # "apps.income", "apps.expenses", "apps.investments",
+    # "apps.gst", "apps.compliance", "apps.aiassistant", "apps.reports",
 ]
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS

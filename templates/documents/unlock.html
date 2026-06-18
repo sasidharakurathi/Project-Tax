@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Document Password — TaxPilot AI{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-md">
+  <div class="mb-4">
+    <a href="{% url 'documents:detail' doc.pk %}" class="text-sm text-indigo-600 hover:underline dark:text-indigo-400">&larr; Back to document</a>
+  </div>
+
+  <div class="rounded-2xl border border-violet-200 bg-white p-6 shadow-sm dark:border-violet-800 dark:bg-slate-900">
+    <div class="mb-5">
+      <h1 class="text-xl font-bold tracking-tight">Password-Protected Document</h1>
+      <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+        <strong>{{ doc.original_filename }}</strong> is encrypted. Enter the document
+        password to allow TaxPilot to parse it.
+      </p>
+    </div>
+
+    <div class="mb-4 rounded-xl bg-violet-50 p-3 text-sm text-violet-700 dark:bg-violet-900/30 dark:text-violet-300">
+      Your password is used once to decrypt the file and is never stored after processing.
+    </div>
+
+    <form method="post"
+          action="{% url 'documents:unlock' doc.pk %}"
+          hx-post="{% url 'documents:unlock' doc.pk %}"
+          hx-target="#unlock-result"
+          id="unlock-form">
+      {% csrf_token %}
+      <div>
+        <label for="pdf_password" class="block text-sm font-medium text-slate-700 dark:text-slate-300">
+          Document password
+        </label>
+        <input type="password"
+               id="pdf_password"
+               name="pdf_password"
+               autocomplete="current-password"
+               class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200"
+               placeholder="Enter password">
+      </div>
+      <div id="unlock-result" class="mt-2"></div>
+      <div class="mt-5 flex items-center gap-3">
+        <button type="submit"
+                class="rounded-xl bg-violet-600 px-5 py-2 text-sm font-medium text-white shadow-sm hover:bg-violet-500">
+          Unlock &amp; Re-process
+        </button>
+        <a href="{% url 'documents:list' %}" class="text-sm text-slate-500 hover:text-slate-700">
+          Cancel
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

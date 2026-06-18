@@ -1,0 +1,8 @@
+{% if doc.status == "needs_password" %}
+<p class="text-sm text-rose-600">{{ doc.error_message|default:"Incorrect password — please try again." }}</p>
+{% else %}
+<div class="flex items-center gap-2 text-sm text-emerald-700 dark:text-emerald-400">
+  {% include "documents/_status_badge.html" %}
+  <a href="{% url 'documents:detail' doc.pk %}" class="font-medium hover:underline">View document &rarr;</a>
+</div>
+{% endif %}

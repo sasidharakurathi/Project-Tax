@@ -1,0 +1,23 @@
+{% if doc.status == "done" %}
+  <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400">
+    Processed
+  </span>
+{% elif doc.status == "processing" %}
+  <span class="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700 dark:bg-amber-900/30 dark:text-amber-400">
+    Processing...
+  </span>
+{% elif doc.status == "pending" %}
+  <span class="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+    Queued
+  </span>
+{% elif doc.status == "needs_password" %}
+  <a href="{% url 'documents:unlock' doc.pk %}"
+     class="inline-flex items-center gap-1 rounded-full bg-violet-50 px-2 py-0.5 text-xs font-medium text-violet-700 hover:bg-violet-100 dark:bg-violet-900/30 dark:text-violet-400">
+    Password required
+  </a>
+{% else %}
+  <span class="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2 py-0.5 text-xs font-medium text-rose-700 dark:bg-rose-900/30 dark:text-rose-400"
+        title="{{ doc.error_message }}">
+    Failed
+  </span>
+{% endif %}

@@ -10,6 +10,8 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("", include("apps.dashboard.urls")),
     path("tax/", include("apps.taxengine.urls")),
+    path("documents/", include("apps.documents.urls")),
+    path("banking/", include("apps.banking.urls")),
 ]
 
 if settings.DEBUG:

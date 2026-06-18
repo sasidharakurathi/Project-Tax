@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Transactions — TaxPilot AI{% endblock %}
+
+{% block content %}
+<div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+  <div>
+    <h1 class="text-2xl font-bold tracking-tight">Transactions</h1>
+    <p class="text-sm text-slate-500 dark:text-slate-400">Imported from bank statements — categorized automatically</p>
+  </div>
+  <a href="{% url 'documents:upload' %}"
+     class="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-500">
+    + Upload statement
+  </a>
+</div>
+
+<!-- Filter bar -->
+<form id="filter-form" method="get"
+      hx-get="{% url 'banking:transaction_list' %}"
+      hx-target="#txn-table"
+      hx-trigger="change delay:300ms, keyup delay:600ms from:[name=q]"
+      hx-push-url="true"
+      class="mb-5 flex flex-wrap gap-3">
+  <input type="text" name="q" value="{{ search }}" placeholder="Search description…"
+         class="rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200">
+
+  <select name="fy" class="rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200">
+    <option value="">All years</option>
+    {% for fy in financial_years %}
+    <option value="{{ fy }}" {% if fy == active_fy %}selected{% endif %}>FY {{ fy }}</option>
+    {% endfor %}
+  </select>
+
+  <select name="type" class="rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200">
+    <option value="">All types</option>
+    <option value="income" {% if active_type == "income" %}selected{% endif %}>Income</option>
+    <option value="expense" {% if active_type == "expense" %}selected{% endif %}>Expense</option>
+    <option value="investment" {% if active_type == "investment" %}selected{% endif %}>Investment</option>
+    <option value="tax" {% if active_type == "tax" %}selected{% endif %}>Tax</option>
+    <option value="transfer" {% if active_type == "transfer" %}selected{% endif %}>Transfer</option>
+  </select>
+
+  <select name="cat" class="rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200">
+    <option value="">All categories</option>
+    {% regroup categories by get_category_type_display as cat_groups %}
+    {% for group in cat_groups %}
+    <optgroup label="{{ group.grouper }}">
+      {% for cat in group.list %}
+      <option value="{{ cat.slug }}" {% if cat.slug == active_cat %}selected{% endif %}>{{ cat.name }}</option>
+      {% endfor %}
+    </optgroup>
+    {% endfor %}
+  </select>
+</form>
+
+<!-- Transaction table -->
+<div id="txn-table">
+  {% include "banking/_transaction_table.html" %}
+</div>
+{% endblock %}

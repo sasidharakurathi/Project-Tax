@@ -1,0 +1,40 @@
+{% load humanize %}
+<tr id="doc-{{ doc.pk }}" class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+  <td class="px-4 py-3 text-sm font-medium text-slate-800 dark:text-slate-200">
+    <a href="{% url 'documents:detail' doc.pk %}" class="hover:text-indigo-600 dark:hover:text-indigo-400">
+      {{ doc.original_filename }}
+    </a>
+  </td>
+  <td class="px-4 py-3 text-sm text-slate-600 dark:text-slate-400">{{ doc.get_doc_type_display }}</td>
+  <td class="px-4 py-3 text-sm text-slate-600 dark:text-slate-400">{{ doc.financial_year|default:"—" }}</td>
+  <td class="px-4 py-3">
+    <span id="status-{{ doc.pk }}"
+          {% if doc.status == "processing" or doc.status == "pending" %}
+          hx-get="{% url 'documents:status_poll' doc.pk %}"
+          hx-trigger="every 3s"
+          hx-target="#status-{{ doc.pk }}"
+          hx-swap="outerHTML"
+          {% endif %}
+          {% if doc.status == "needs_password" %}
+          hx-get="{% url 'documents:status_poll' doc.pk %}"
+          hx-trigger="documentUnlocked from:body"
+          hx-target="#status-{{ doc.pk }}"
+          hx-swap="outerHTML"
+          {% endif %}>
+      {% include "documents/_status_badge.html" %}
+    </span>
+  </td>
+  <td class="px-4 py-3 text-sm tabular-nums text-slate-600 dark:text-slate-400">{{ doc.row_count|default:"—" }}</td>
+  <td class="px-4 py-3 text-sm text-slate-500">{{ doc.file_size_kb }}</td>
+  <td class="px-4 py-3 text-sm text-slate-400">{{ doc.created_at|date:"d M Y" }}</td>
+  <td class="px-4 py-3 text-right">
+    <form method="post" action="{% url 'documents:delete' doc.pk %}"
+          hx-post="{% url 'documents:delete' doc.pk %}"
+          hx-target="#doc-{{ doc.pk }}"
+          hx-swap="outerHTML"
+          hx-confirm="Delete '{{ doc.original_filename }}'?">
+      {% csrf_token %}
+      <button type="submit" class="text-xs text-rose-500 hover:text-rose-700">Delete</button>
+    </form>
+  </td>
+</tr>

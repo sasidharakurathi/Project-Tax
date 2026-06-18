@@ -1,0 +1,6 @@
+{% if form.errors %}
+<div class="mb-4 rounded-xl bg-rose-50 p-3 text-sm text-rose-700 dark:bg-rose-900/30 dark:text-rose-400">
+  {% for field in form %}{% for err in field.errors %}<p>{{ field.label }}: {{ err }}</p>{% endfor %}{% endfor %}
+  {% for err in form.non_field_errors %}<p>{{ err }}</p>{% endfor %}
+</div>
+{% endif %}

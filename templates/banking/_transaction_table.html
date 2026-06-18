@@ -1,0 +1,37 @@
+{% load humanize %}
+
+{% if transactions %}
+<div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+  <table class="min-w-full divide-y divide-slate-200 dark:divide-slate-800">
+    <thead class="bg-slate-50 dark:bg-slate-800/50">
+      <tr>
+        <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Date</th>
+        <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Description</th>
+        <th class="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-slate-500">Debit</th>
+        <th class="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-slate-500">Credit</th>
+        <th class="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-slate-500">Balance</th>
+        <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Category</th>
+        <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">FY</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+      {% for txn in transactions %}
+        {% include "banking/_transaction_row.html" %}
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% if transactions|length >= 500 %}
+<p class="mt-3 text-xs text-slate-400 text-center">Showing first 500 results — use filters to narrow down.</p>
+{% endif %}
+{% else %}
+<div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-10 text-center dark:border-slate-700 dark:bg-slate-900/40">
+  <p class="text-slate-500">No transactions found.
+  {% if search or active_fy or active_type or active_cat %}
+    Try clearing your filters.
+  {% else %}
+    Upload a bank statement to get started.
+  {% endif %}
+  </p>
+</div>
+{% endif %}

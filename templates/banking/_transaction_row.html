@@ -1,0 +1,65 @@
+{% load humanize %}
+<tr id="txn-{{ txn.pk }}" class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+  <td class="whitespace-nowrap px-4 py-3 text-sm tabular-nums text-slate-600 dark:text-slate-400">
+    {{ txn.transaction_date|date:"d M Y" }}
+  </td>
+  <td class="max-w-xs px-4 py-3 text-sm text-slate-800 dark:text-slate-200">
+    <p class="truncate" title="{{ txn.description }}">{{ txn.description }}</p>
+    {% if txn.utr_ref %}<p class="text-xs text-slate-400">Ref: {{ txn.utr_ref }}</p>{% endif %}
+  </td>
+  <td class="whitespace-nowrap px-4 py-3 text-right text-sm tabular-nums text-rose-600 dark:text-rose-400">
+    {% if txn.debit %}&minus;{{ txn.debit|floatformat:2|intcomma }}{% endif %}
+  </td>
+  <td class="whitespace-nowrap px-4 py-3 text-right text-sm tabular-nums text-emerald-600 dark:text-emerald-400">
+    {% if txn.credit %}+{{ txn.credit|floatformat:2|intcomma }}{% endif %}
+  </td>
+  <td class="whitespace-nowrap px-4 py-3 text-right text-sm tabular-nums text-slate-500">
+    {% if txn.balance %}{{ txn.balance|floatformat:2|intcomma }}{% else %}&mdash;{% endif %}
+  </td>
+  <td class="px-4 py-3 text-sm" x-data="{ open: false }">
+    <div class="relative">
+      <button @click="open = !open"
+              class="flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium
+                {% if txn.category %}
+                  {% if txn.category.category_type == 'income' %}bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400
+                  {% elif txn.category.category_type == 'expense' %}bg-rose-50 text-rose-700 dark:bg-rose-900/30 dark:text-rose-400
+                  {% elif txn.category.category_type == 'investment' %}bg-indigo-50 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400
+                  {% elif txn.category.category_type == 'tax' %}bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400
+                  {% else %}bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300
+                  {% endif %}
+                {% else %}bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-500
+                {% endif %}">
+        {{ txn.category.name|default:"Uncategorized" }}
+        {% if txn.is_categorized_manually %}<span title="Manually set">*</span>{% endif %}
+        <svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+      </button>
+
+      <div x-show="open" @click.outside="open = false" x-cloak
+           class="absolute left-0 top-7 z-10 w-56 rounded-xl border border-slate-200 bg-white shadow-lg dark:border-slate-700 dark:bg-slate-900">
+        <form hx-post="{% url 'banking:categorize' txn.pk %}"
+              hx-target="#txn-{{ txn.pk }}"
+              hx-swap="outerHTML"
+              @htmx:after-request="open = false">
+          {% csrf_token %}
+          <div class="max-h-60 overflow-y-auto py-1">
+            <button type="submit" name="category_slug" value=""
+                    class="block w-full px-3 py-1.5 text-left text-xs text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800">
+              — Uncategorized
+            </button>
+            {% regroup categories by get_category_type_display as cat_groups %}
+            {% for group in cat_groups %}
+            <p class="px-3 pt-2 text-xs font-semibold uppercase text-slate-400">{{ group.grouper }}</p>
+            {% for cat in group.list %}
+            <button type="submit" name="category_slug" value="{{ cat.slug }}"
+                    class="block w-full px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800">
+              {{ cat.name }}
+            </button>
+            {% endfor %}
+            {% endfor %}
+          </div>
+        </form>
+      </div>
+    </div>
+  </td>
+  <td class="px-4 py-3 text-xs text-slate-400">{{ txn.financial_year|default:"—" }}</td>
+</tr>

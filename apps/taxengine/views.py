@@ -61,7 +61,9 @@ def calculate(request: HttpRequest) -> HttpResponse:
     try:
         comparison = service.compare_regimes(data)
     except UnknownFinancialYear as exc:
-        return render(request, "taxengine/_error.html", {"message": str(exc)}, status=400)
+        # htmx only swaps 2xx/3xx responses by default — this is a normal
+        # user-facing message (unknown FY), not a failed request.
+        return render(request, "taxengine/_error.html", {"message": str(exc)})
 
     return render(
         request,
