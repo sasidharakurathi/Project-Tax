@@ -40,11 +40,18 @@ phase is a shippable vertical slice that keeps the app runnable.
       expenses, net savings, tax estimate from engine, health score)
 - [x] Missing-documents widget reflects actually uploaded + processed files
 
-## Phase 2 — Income, Expenses, Investments
-- [ ] `income`: salary records, freelance income, `clients`, `invoices`
-- [ ] `expenses`: categorised expenses, receipts
-- [ ] `investments`: 80C/ELSS/PPF/NPS tracking, deduction-utilisation view
-- [ ] Wire real figures into the dashboard + tax engine inputs
+## Phase 2 — Income, Expenses, Investments ✅ (done)
+- [x] `income` app: `SalaryRecord` (employer, gross, HRA, prof-tax, TDS) +
+      `FreelanceIncome` (per-invoice: client, date, amount, TDS); CRUD views;
+      manual records override bank-derived figures in the dashboard
+- [x] `expenses` app: `Expense` model (FY, date, description, amount, category,
+      is_business_expense); simple list + add/delete views
+- [x] `investments` app: `Investment` model (section: 80C/80D/80CCD1B/24B/80E/
+      80TTA/80G, instrument, amount, institution, reference); overview with
+      per-section utilisation progress bars driven by DB deduction limits
+- [x] Dashboard wired to manual income (salary overrides bank-derived when
+      present; same for freelance); investments flow as deductions into the
+      tax engine estimate; TDS deducted surfaced on overview
 
 ## Phase 3 — Local AI + RAG (privacy-first)
 - [ ] Provider abstraction: Ollama, llama.cpp, LM Studio, OpenAI-compatible

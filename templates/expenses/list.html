@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Expenses — TaxPilot AI{% endblock %}
+
+{% block content %}
+<div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+  <div>
+    <h1 class="text-2xl font-bold tracking-tight">Manual Expenses</h1>
+    <p class="text-sm text-slate-500 dark:text-slate-400">Cash or non-bank expenses not captured by imported statements</p>
+  </div>
+  <a href="{% url 'expenses:add' %}?fy={{ active_fy }}"
+     class="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-500">
+    + Add Expense
+  </a>
+</div>
+
+<!-- FY filter + summary -->
+<div class="mb-5 flex flex-wrap items-center gap-4">
+  <form method="get">
+    <select name="fy" onchange="this.form.submit()"
+            class="rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200">
+      {% for fy in financial_years %}
+      <option value="{{ fy }}" {% if fy == active_fy %}selected{% endif %}>FY {{ fy }}</option>
+      {% endfor %}
+    </select>
+  </form>
+  <span class="text-sm text-slate-500">
+    Total: <strong class="text-slate-700 dark:text-slate-200">&#8377; {{ total_expenses|floatformat:0|intcomma }}</strong>
+  </span>
+  {% if business_total %}
+  <span class="text-sm text-slate-500">
+    Business deductible: <strong class="text-emerald-600 dark:text-emerald-400">&#8377; {{ business_total|floatformat:0|intcomma }}</strong>
+  </span>
+  {% endif %}
+</div>
+
+{% if expenses %}
+<div class="rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="border-b border-slate-100 text-left text-xs font-medium uppercase tracking-wide text-slate-500 dark:border-slate-800">
+          <th class="px-5 py-3">Date</th>
+          <th class="px-5 py-3">Description</th>
+          <th class="px-5 py-3">Category</th>
+          <th class="px-5 py-3 text-right">Amount</th>
+          <th class="px-5 py-3 text-center">Business</th>
+          <th class="px-5 py-3"></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for exp in expenses %}
+        <tr class="border-b border-slate-50 last:border-0 hover:bg-slate-50/50 dark:border-slate-800/60 dark:hover:bg-slate-800/30">
+          <td class="px-5 py-3 tabular-nums text-slate-500">{{ exp.date }}</td>
+          <td class="px-5 py-3">
+            <span class="font-medium">{{ exp.description|truncatechars:60 }}</span>
+            {% if exp.notes %}<span class="ml-1 text-xs text-slate-400">{{ exp.notes }}</span>{% endif %}
+          </td>
+          <td class="px-5 py-3">
+            <span class="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+              {{ exp.get_category_display }}
+            </span>
+          </td>
+          <td class="px-5 py-3 text-right tabular-nums font-medium">&#8377; {{ exp.amount|floatformat:0|intcomma }}</td>
+          <td class="px-5 py-3 text-center">
+            {% if exp.is_business_expense %}
+            <span class="text-emerald-500" title="Business expense">&#10003;</span>
+            {% else %}
+            <span class="text-slate-300">—</span>
+            {% endif %}
+          </td>
+          <td class="px-5 py-3 text-right">
+            <form method="post" action="{% url 'expenses:delete' exp.pk %}" class="inline">
+              {% csrf_token %}
+              <button type="submit" class="text-xs text-slate-400 hover:text-rose-500"
+                      onclick="return confirm('Delete this expense?')">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% else %}
+<div class="rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-400 dark:border-slate-700">
+  No expenses recorded for FY {{ active_fy }}.
+  <a href="{% url 'expenses:add' %}?fy={{ active_fy }}" class="ml-1 text-indigo-600 hover:underline">Add one</a>.
+</div>
+{% endif %}
+{% endblock %}

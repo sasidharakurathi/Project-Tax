@@ -12,6 +12,9 @@ urlpatterns = [
     path("tax/", include("apps.taxengine.urls")),
     path("documents/", include("apps.documents.urls")),
     path("banking/", include("apps.banking.urls")),
+    path("income/", include("apps.income.urls")),
+    path("investments/", include("apps.investments.urls")),
+    path("expenses/", include("apps.expenses.urls")),
 ]
 
 if settings.DEBUG:

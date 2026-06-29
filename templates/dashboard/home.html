@@ -20,11 +20,14 @@
 <div class="mb-6 rounded-2xl border border-dashed border-indigo-300 bg-indigo-50 p-5 text-sm dark:border-indigo-800 dark:bg-indigo-950/40">
   <p class="font-medium text-indigo-800 dark:text-indigo-200">Let's get started</p>
   <p class="mt-1 text-indigo-700/80 dark:text-indigo-300/80">
-    No financial data yet. Upload a bank statement, Form 16, or add salary
-    details — TaxPilot will categorise transactions, estimate your tax, and tell
-    you exactly how much you owe and why. (Income ingestion modules are on the
-    roadmap; the tax engine below is fully functional today.)
+    No financial data for FY {{ overview.financial_year }} yet. Upload a bank statement or add salary records —
+    TaxPilot will estimate your tax and show you exactly how it's calculated.
   </p>
+  <div class="mt-3 flex flex-wrap gap-2">
+    <a href="/documents/upload/" class="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-500">Upload statement</a>
+    <a href="/income/salary/add/?fy={{ overview.financial_year }}" class="rounded-lg border border-indigo-300 px-3 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-100 dark:border-indigo-700 dark:text-indigo-300">Add salary</a>
+    <a href="/investments/add/?fy={{ overview.financial_year }}" class="rounded-lg border border-indigo-300 px-3 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-100 dark:border-indigo-700 dark:text-indigo-300">Add investments</a>
+  </div>
 </div>
 {% endif %}
 

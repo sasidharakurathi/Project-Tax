@@ -1,12 +1,20 @@
 """
 Dashboard aggregation service.
 
-Builds the Financial-Year Overview the UI renders. Phase 1 wires real income
-and expense totals from the banking bounded context. The tax estimate is a
-quick comparison run using the tax engine (both regimes) if enough data exists.
+Builds the Financial-Year Overview the UI renders.
 
-When Phase 2 lands (income / investments apps), only the private
-``_aggregate_*`` methods change — the view and template contract stays the same.
+Phase 1 pulled real income and expense totals from imported bank statements.
+Phase 2 adds manual income records (SalaryRecord, FreelanceIncome) and
+investment/deduction records, which override or supplement banking data and
+feed directly into the tax engine estimate.
+
+Source-of-truth priority:
+  salary_income   — manual SalaryRecord if present, else banking-derived
+  freelance_income — manual FreelanceIncome if present, else banking-derived
+  deductions      — always from Investment records (not banking)
+
+When Phase 3+ lands, only the private ``_aggregate_*`` methods change — the
+view and template contract stays the same.
 """
 from __future__ import annotations
 
@@ -34,6 +42,10 @@ class DashboardOverview:
     estimated_tax_refund: Decimal = Decimal("0")
     tax_saved: Decimal = Decimal("0")
     recommended_regime: str = "—"
+
+    # Phase 2: populated by _aggregate_deductions + _apply_manual_income
+    deductions: dict[str, Decimal] = field(default_factory=dict)
+    total_tds_deducted: Decimal = Decimal("0")
 
     gst_status: str = "Not applicable"
     advance_tax_status: str = "No dues estimated"
@@ -68,6 +80,9 @@ class DashboardService:
             return overview
 
         self._aggregate_banking(user, fy, overview)
+        self._apply_manual_income(user, fy, overview)   # Phase 2: override with manual records
+        self._aggregate_deductions(user, fy, overview)  # Phase 2: pull investments → deductions
+        self._estimate_tax(user, fy, overview)           # now runs after all income is resolved
         self._fill_missing_docs(user, overview)
         self._compute_health_score(overview)
         return overview
@@ -95,7 +110,7 @@ class DashboardService:
 
             if total_credit == 0 and total_debit == 0:
                 overview.compliance_alerts = [
-                    "Connect a bank statement or add salary details to begin analysis.",
+                    "Upload a bank statement or add income records to begin analysis.",
                 ]
                 overview.missing_documents = ["Form 16", "Form 26AS", "AIS"]
                 return
@@ -114,14 +129,12 @@ class DashboardService:
                 freelance_qs.aggregate(s=Sum("credit"))["s"] or Decimal("0")
             )
 
-            # Remaining credit as "other income" (interest, dividends, etc.)
             other_income_credit = (
                 income_qs.exclude(
                     category__slug__in=["salary", "freelance-income"]
                 ).aggregate(s=Sum("credit"))["s"]
                 or Decimal("0")
             )
-            # Non-categorized credits that look like income.
             uncategorized_credit = (
                 qs.filter(category__isnull=True).aggregate(s=Sum("credit"))["s"]
                 or Decimal("0")
@@ -137,18 +150,83 @@ class DashboardService:
             )
             overview.net_savings = overview.total_income - overview.total_expenses
 
-            self._estimate_tax(user, fy, overview)
-
         except Exception:
-            # Unexpected failure (DB error, bad data, etc.) — log it so it's
-            # not silently lost, but keep the dashboard usable for the user.
             logger.exception("Dashboard banking aggregation failed for user %s", user.pk)
             overview.compliance_alerts = [
-                "Connect a bank statement or add salary details to begin analysis.",
+                "Upload a bank statement or add income records to begin analysis.",
             ]
+
+    def _apply_manual_income(self, user, fy: str, overview: DashboardOverview) -> None:
+        """
+        Override banking-derived salary/freelance figures with manually entered
+        records when present for the given FY.
+
+        Manual records are more accurate: they carry gross salary (vs net bank
+        credit after TDS) and explicit TDS figures for Form 26AS reconciliation.
+        """
+        try:
+            from django.db.models import Sum
+
+            from apps.income.models import FreelanceIncome, SalaryRecord
+
+            s_agg = SalaryRecord.objects.filter(
+                user=user, financial_year=fy
+            ).aggregate(gross=Sum("gross_salary"), tds=Sum("tds_deducted"))
+
+            f_agg = FreelanceIncome.objects.filter(
+                user=user, financial_year=fy
+            ).aggregate(amount=Sum("amount"), tds=Sum("tds_deducted"))
+
+            has_salary = s_agg["gross"] is not None
+            has_freelance = f_agg["amount"] is not None
+
+            if not has_salary and not has_freelance:
+                return
+
+            # Clear "no data" alerts if banking found nothing but manual data exists.
+            if not overview.has_financial_data:
+                overview.compliance_alerts = []
+            overview.has_financial_data = True
+
+            if has_salary:
+                overview.salary_income = s_agg["gross"]
+                overview.total_tds_deducted += s_agg["tds"] or Decimal("0")
+
+            if has_freelance:
+                overview.freelance_income = f_agg["amount"]
+                overview.total_tds_deducted += f_agg["tds"] or Decimal("0")
+
+            # Recalculate totals after overrides.
+            overview.total_income = (
+                overview.salary_income + overview.freelance_income + overview.other_income
+            )
+            overview.net_savings = overview.total_income - overview.total_expenses
+
+        except Exception:
+            logger.exception("Manual income aggregation failed for user %s", user.pk)
+
+    def _aggregate_deductions(self, user, fy: str, overview: DashboardOverview) -> None:
+        """Sum Investment records by section and store in overview.deductions."""
+        try:
+            from django.db.models import Sum
+
+            from apps.investments.models import Investment
+
+            for row in (
+                Investment.objects.filter(user=user, financial_year=fy)
+                .values("section")
+                .annotate(total=Sum("amount"))
+            ):
+                overview.deductions[row["section"]] = row["total"] or Decimal("0")
+
+        except Exception:
+            logger.exception("Deductions aggregation failed for user %s", user.pk)
 
     def _estimate_tax(self, user, fy: str, overview: DashboardOverview) -> None:
         """Quick tax estimate using the engine; both regimes, best wins."""
+        if not overview.has_financial_data:
+            return
+
         from apps.taxengine.dto import TaxComputationInput
         from apps.taxengine.services.calculator import (
             TaxCalculatorService,
@@ -162,12 +240,12 @@ class DashboardService:
             has_salary_income=overview.salary_income > 0,
             professional_net_income=overview.freelance_income,
             other_income=overview.other_income,
+            deductions=overview.deductions,  # Phase 2: real deductions from investments
         )
         svc = TaxCalculatorService()
         try:
             comparison = svc.compare_regimes(data)
         except UnknownFinancialYear:
-            # Tax rules not seeded for this FY yet — skip the estimate silently.
             return
         best = (
             comparison.new
@@ -206,9 +284,9 @@ class DashboardService:
         if not overview.missing_documents:
             score += 20
         if overview.net_savings > overview.total_income * Decimal("0.2"):
-            score += 20  # saving >20% of income
+            score += 20
         if overview.estimated_tax_liability > 0:
-            score += 20  # at least an estimate exists
+            score += 20
         overview.financial_health_score = min(score, 100)
         return score
 

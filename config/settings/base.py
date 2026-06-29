@@ -53,8 +53,10 @@ LOCAL_APPS = [
     "apps.dashboard",     # financial-year overview UI
     "apps.documents",     # Phase 1: document upload + parsing pipeline
     "apps.banking",       # Phase 1: bank accounts, transactions, categorisation
+    "apps.income",        # Phase 2: salary records, freelance invoices
+    "apps.investments",   # Phase 2: 80C/80D/NPS/home-loan deduction tracking
+    "apps.expenses",      # Phase 2: manual cash/non-bank expense entries
     # Future bounded contexts:
-    # "apps.income", "apps.expenses", "apps.investments",
     # "apps.gst", "apps.compliance", "apps.aiassistant", "apps.reports",
 ]
 
