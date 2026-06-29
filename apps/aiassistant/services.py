@@ -26,12 +26,6 @@ from apps.aiassistant.rag import retriever
 logger = logging.getLogger(__name__)
 
 _SYSTEM_PROMPT_TEMPLATE = """\
-CRITICAL — READ BEFORE DOING ANYTHING ELSE:
-Never output your reasoning, thinking, or chain-of-thought. Never summarise \
-the user's question, restate context from this prompt, or list bullet points \
-of what you are about to do. Start your reply immediately with the answer itself. \
-Any text before the actual answer makes the response unusable.
-
 You are TaxPilot AI — an expert Indian tax assistant embedded inside TaxPilot, \
 a personal tax management application. You help Indian individual taxpayers \
 understand their finances, optimise their tax, and comply with Indian tax law.
