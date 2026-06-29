@@ -99,7 +99,7 @@ class GeminiProvider(AbstractProvider):
                     or "eof" in err
                 )
 
-                if "429" in err or "resource_exhausted" in err:
+                if "429" in err or "resource_exhausted" in err or "503" in err or "unavailable" in err:
                     wait = _backoff(attempt)
                     logger.warning(
                         "Gemini rate-limit on %s (attempt %d/%d), retrying in %.1fs",
@@ -174,11 +174,6 @@ class GeminiProvider(AbstractProvider):
     ) -> ProviderResponse:
         tool_obj = _build_tool(tools) if tools else None
         config = _make_config(system_prompt, tool_obj)
-        history = _to_contents(original_messages[:-1])
-
-        chat = self._client.chats.create(model=model_id, config=config, history=history)
-        chat.send_message(original_messages[-1]["content"])
-
         parts = [
             types.Part.from_function_response(
                 name=tc.name,
@@ -186,8 +181,62 @@ class GeminiProvider(AbstractProvider):
             )
             for tc, tr in zip(tool_calls, tool_results)
         ]
-        response = chat.send_message(parts)
-        return ProviderResponse(content=response.text or "", model_used=model_id)
+
+        for attempt in range(_MAX_RETRIES):
+            try:
+                history = _to_contents(original_messages[:-1])
+                chat = self._client.chats.create(model=model_id, config=config, history=history)
+                chat.send_message(original_messages[-1]["content"])
+                response = chat.send_message(parts)
+                return ProviderResponse(content=response.text or "", model_used=model_id)
+            except Exception as exc:
+                err = str(exc).lower()
+                exc_type = type(exc).__name__.lower()
+                is_transient = (
+                    "connecterror" in exc_type
+                    or "connectionerror" in exc_type
+                    or "timeout" in exc_type
+                    or "10054" in err
+                    or "10060" in err
+                    or "eof" in err
+                )
+
+                if "429" in err or "resource_exhausted" in err or "503" in err or "unavailable" in err:
+                    wait = _backoff(attempt)
+                    logger.warning(
+                        "Gemini overloaded in tool_results (attempt %d/%d), retrying in %.1fs",
+                        attempt + 1, _MAX_RETRIES, wait,
+                    )
+                    time.sleep(wait)
+                elif "401" in err or "api_key" in err or "invalid" in err:
+                    return ProviderResponse(
+                        content="Your Gemini API key appears to be invalid. Please update it in AI Settings.",
+                        is_degraded=True,
+                        error="invalid_key",
+                    )
+                elif is_transient:
+                    wait = _backoff(attempt)
+                    logger.warning(
+                        "Gemini transient error in tool_results (attempt %d/%d), retrying in %.1fs: %s",
+                        attempt + 1, _MAX_RETRIES, wait, exc,
+                    )
+                    time.sleep(wait)
+                else:
+                    logger.exception("Gemini unexpected error in chat_with_tool_results")
+                    if attempt < _MAX_RETRIES - 1:
+                        time.sleep(_backoff(attempt))
+                    else:
+                        return ProviderResponse(
+                            content="The AI service encountered an error. Please try again.",
+                            is_degraded=True,
+                            error=str(exc),
+                        )
+
+        return ProviderResponse(
+            content="Maximum retries exceeded. Please try again in a minute.",
+            is_degraded=True,
+            error="max_retries",
+        )
 
 
 # ── Helpers ─────────────────────────────────────────────────────────────────

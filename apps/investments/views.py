@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import uuid
 from decimal import Decimal
 
 from django.contrib.auth.decorators import login_required
@@ -95,7 +96,7 @@ def investment_add(request: HttpRequest) -> HttpResponse:
 
 @login_required
 @require_POST
-def investment_delete(request: HttpRequest, pk: int) -> HttpResponse:
+def investment_delete(request: HttpRequest, pk: uuid.UUID) -> HttpResponse:
     record = get_object_or_404(Investment, pk=pk, user=request.user)
     fy = record.financial_year
     record.delete()

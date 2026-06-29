@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import uuid
 from decimal import Decimal
 
 from django.contrib.auth.decorators import login_required
+from django.db import IntegrityError
 from django.db.models import Sum
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -62,8 +64,15 @@ def salary_add(request: HttpRequest) -> HttpResponse:
         if form.is_valid():
             record = form.save(commit=False)
             record.user = request.user
-            record.save()
-            return redirect(f"/income/?fy={record.financial_year}")
+            try:
+                record.save()
+            except IntegrityError:
+                form.add_error(
+                    "employer_name",
+                    "A salary record for this employer and financial year already exists.",
+                )
+            else:
+                return redirect(f"/income/?fy={record.financial_year}")
     else:
         form = SalaryRecordForm(initial={"financial_year": request.GET.get("fy", _default_fy())})
     return render(request, "income/salary_form.html", {"form": form})
@@ -71,7 +80,7 @@ def salary_add(request: HttpRequest) -> HttpResponse:
 
 @login_required
 @require_POST
-def salary_delete(request: HttpRequest, pk: int) -> HttpResponse:
+def salary_delete(request: HttpRequest, pk: uuid.UUID) -> HttpResponse:
     record = get_object_or_404(SalaryRecord, pk=pk, user=request.user)
     fy = record.financial_year
     record.delete()
@@ -94,7 +103,7 @@ def freelance_add(request: HttpRequest) -> HttpResponse:
 
 @login_required
 @require_POST
-def freelance_delete(request: HttpRequest, pk: int) -> HttpResponse:
+def freelance_delete(request: HttpRequest, pk: uuid.UUID) -> HttpResponse:
     record = get_object_or_404(FreelanceIncome, pk=pk, user=request.user)
     fy = record.financial_year
     record.delete()
