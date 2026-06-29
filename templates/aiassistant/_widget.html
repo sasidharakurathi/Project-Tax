@@ -282,7 +282,9 @@ function taxPilotChat() {
         });
 
         const data = await resp.json();
-        this.conversationId = data.conversation_id;
+        // Only store integer IDs — reject stale UUIDs or other garbage
+        const cid = data.conversation_id;
+        this.conversationId = Number.isInteger(cid) && cid > 0 ? cid : null;
 
         this.messages.push({
           role: 'assistant',

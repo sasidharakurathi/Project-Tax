@@ -25,7 +25,12 @@ def chat(request: HttpRequest) -> HttpResponse:
     if not message:
         return JsonResponse({"error": "Empty message"}, status=400)
 
-    conversation_id = body.get("conversation_id")
+    conversation_id_raw = body.get("conversation_id")
+    try:
+        conversation_id = int(conversation_id_raw) if conversation_id_raw else None
+    except (ValueError, TypeError):
+        conversation_id = None  # stale / non-integer id → start a new conversation
+
     current_url = body.get("current_url", "/")
     financial_year = body.get("financial_year", "")
 
@@ -33,7 +38,7 @@ def chat(request: HttpRequest) -> HttpResponse:
     response = svc.send(
         user=request.user,
         message=message,
-        conversation_id=int(conversation_id) if conversation_id else None,
+        conversation_id=conversation_id,
         current_url=current_url,
         financial_year=financial_year or None,
     )
