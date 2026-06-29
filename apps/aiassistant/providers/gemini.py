@@ -8,6 +8,7 @@ and exponential backoff on transient errors.
 from __future__ import annotations
 
 import logging
+import re
 import time
 import random
 
@@ -18,6 +19,51 @@ from apps.aiassistant.providers.base import AbstractProvider, ProviderResponse, 
 from apps.aiassistant.rate_limiter import RateLimiter, RateLimitExceeded
 
 logger = logging.getLogger(__name__)
+
+# Reasoning block openers — if the response starts with these it's chain-of-thought
+_REASONING_OPENER = re.compile(
+    r"^(?:The user|This question|This request|This query|The task|The query|"
+    r"Looking at|Analyzing|Analysing|Based on the|Expert Indian|Capabilities|"
+    r"Okay,? so|Let me|I need to|First,? let|The system prompt|"
+    r"I'll analyze|I'll analyse|I should)",
+    re.IGNORECASE,
+)
+
+# Where reasoning ends and the actual answer begins
+_REASON_TO_ANSWER = re.compile(
+    r"[.!?]\s*(?="
+    r"I (?:am|can|will|have|help)|"
+    r"Here(?:'s| is| are)|"
+    r"You (?:can|have|are|may)|"
+    r"Your |"
+    r"As |"
+    r"(?:#{1,3} )|"   # Markdown headings
+    r"(?:\d+\.\s)"    # Numbered list start
+    r")",
+)
+
+
+def _strip_reasoning(text: str) -> str:
+    """Remove leading chain-of-thought reasoning that Gemma thinking models emit as plain text."""
+    if not text:
+        return text
+    first_line = text.split("\n")[0].strip()
+    if not _REASONING_OPENER.match(first_line):
+        return text
+    m = _REASON_TO_ANSWER.search(text)
+    if m:
+        return text[m.end():].strip()
+    # Fallback: drop everything until the first non-indented, non-bullet line
+    for i, line in enumerate(text.splitlines()):
+        if i == 0:
+            continue
+        stripped = line.strip()
+        if stripped and not line.startswith("  ") and not stripped.startswith("*"):
+            lower = stripped.lower()
+            if not _REASONING_OPENER.match(lower):
+                return "\n".join(text.splitlines()[i:]).strip()
+    return text
+
 
 _SAFETY_SETTINGS = {
     HarmCategory.HARM_CATEGORY_HARASSMENT: HarmBlockThreshold.BLOCK_NONE,
@@ -170,7 +216,7 @@ class GeminiProvider(AbstractProvider):
             if hasattr(part, "text") and part.text:
                 text += part.text
 
-        return ProviderResponse(content=text.strip(), model_used=model_id)
+        return ProviderResponse(content=_strip_reasoning(text.strip()), model_used=model_id)
 
     def chat_with_tool_results(
         self,
@@ -221,7 +267,7 @@ class GeminiProvider(AbstractProvider):
             if hasattr(part, "text") and part.text:
                 text += part.text
 
-        return ProviderResponse(content=text.strip(), model_used=model_id)
+        return ProviderResponse(content=_strip_reasoning(text.strip()), model_used=model_id)
 
     @staticmethod
     def _convert_history(messages: list[dict]) -> list[dict]:
