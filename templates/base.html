@@ -33,6 +33,7 @@
           <a href="/investments/" class="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800">Investments</a>
           <a href="/expenses/" class="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800">Expenses</a>
           <a href="/admin/" class="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800">Admin</a>
+          <a href="/ai/settings/" class="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 text-indigo-600 dark:text-indigo-400 font-medium">AI</a>
         </nav>
         <div class="flex items-center gap-2">
           <button @click="dark = !dark; localStorage.theme = dark ? 'dark' : 'light'"
@@ -55,5 +56,6 @@
     </footer>
   </div>
   {% block scripts %}{% endblock %}
+  {% if user.is_authenticated %}{% include "aiassistant/_widget.html" %}{% endif %}
 </body>
 </html>

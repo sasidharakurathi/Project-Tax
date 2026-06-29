@@ -122,6 +122,6 @@ itself is never deleted by this.
 ```
 ./.venv/Scripts/python.exe -m pytest -q
 ```
-42 tests passing as of the last session (started at 34, grew through Phase
-0/1 bug-fix work). Settings module: `config.settings.dev` (set in
+50 tests passing as of the last session (grew from 42 after Phase 3
+aiassistant app was added). Settings module: `config.settings.dev` (set in
 `pytest.ini`).

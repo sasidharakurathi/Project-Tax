@@ -1,0 +1,59 @@
+GST REGISTRATION THRESHOLDS AND BASICS
+For Individual Taxpayers / Freelancers / Small Businesses
+================================================================
+
+REGISTRATION THRESHOLD (Aggregate Annual Turnover)
+  Goods suppliers:          Rs. 40,00,000 (Rs. 20L for special category states*)
+  Service providers:        Rs. 20,00,000 (Rs. 10L for special category states*)
+  Both goods + services:    Rs. 20,00,000
+
+  *Special category states: J&K, Himachal Pradesh, Uttarakhand, Arunachal Pradesh,
+   Manipur, Meghalaya, Mizoram, Nagaland, Sikkim, Tripura, Puducherry
+
+  Mandatory registration regardless of turnover:
+  - Interstate supply of goods
+  - E-commerce sellers
+  - Casual taxable persons
+  - Non-resident taxable persons
+  - Persons liable to pay tax under reverse charge
+
+COMPOSITION SCHEME LIMITS
+  Goods traders/manufacturers:  Rs. 1,50,00,000 turnover (1.5 crore)
+  Restaurant services:          Rs. 1,50,00,000
+  Other service providers:      Rs. 50,00,000
+  Tax rate: 1% (goods), 5% (restaurants), 6% (services)
+  Cannot: issue tax invoice, collect GST from customers, claim ITC
+
+FREELANCERS / CONSULTANTS (Services)
+  - GST registration required if annual billings > Rs. 20,00,000
+  - Most IT/software services: 18% GST (SAC 998314)
+  - Professional services (consulting): 18% GST
+  - Export of services: Zero rated (LUT — Letter of Undertaking required)
+  - Invoice: Must issue GST invoice with GSTIN, SAC code, GST rate
+
+EXPORT OF SERVICES (Software/IT freelancers billing foreign clients)
+  - Zero-rated supply under IGST Act
+  - Two options:
+    a) Export under Bond/LUT (no GST on invoice) — most common
+    b) Export with IGST payment + refund claim
+  - FIRC (Foreign Inward Remittance Certificate) required as proof of payment
+  - Must file LUT annually on GST portal before exporting
+  - No input tax credit reversal required for zero-rated exports with LUT
+
+GST RETURNS FOR SMALL BUSINESSES
+  GSTR-1: Outward supplies — Monthly (by 11th) or Quarterly (QRMP scheme, by 13th)
+  GSTR-3B: Summary return — Monthly or Quarterly
+  GSTR-9: Annual return — by 31 December of next FY
+  QRMP Scheme: Available if turnover < Rs. 5 crore (quarterly filing, monthly payment)
+
+GST AND INCOME TAX — KEY INTERACTIONS
+  - GST collected is NOT income (it's a liability to the government)
+  - GST paid on business expenses is a cost/ITC (not deductible for income tax if ITC claimed)
+  - Turnover for income tax (44ADA): EXCLUDING GST collected
+  - Turnover for GST registration: INCLUDING all taxable supplies
+  - GSTR-2A / GSTR-2B: ITC (Input Tax Credit) auto-populated — must reconcile with purchase register
+
+PENALTIES
+  Late filing: Rs. 50/day (Rs. 20/day for nil return), capped at Rs. 5,000
+  Non-registration despite liability: 100% of tax due or Rs. 10,000 (whichever higher)
+  Non-payment: 18% interest per annum

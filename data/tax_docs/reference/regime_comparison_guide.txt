@@ -1,0 +1,59 @@
+OLD REGIME vs NEW REGIME — Complete Comparison Guide
+FY 2025-26
+================================================================
+
+QUICK DECISION RULE (FY 2025-26)
+  New regime wins for most taxpayers in FY 2025-26 because:
+  - Zero tax up to Rs. 12,75,000 (new regime) vs Rs. 5,50,000 (old)
+  - Higher basic exemption (Rs. 4L vs Rs. 2.5L)
+  - Higher standard deduction (Rs. 75,000 vs Rs. 50,000)
+  - Surcharge capped at 25% (vs 37% for old regime above Rs. 5 crore)
+
+  OLD REGIME is better when total deductions are very high:
+  - 80C maxed (Rs. 1,50,000) + 80CCD(1B) (Rs. 50,000) + 80D (Rs. 75,000) + 24B (Rs. 2,00,000)
+  - HRA exemption is large (metro city, high rent)
+  - Cross-over point: typically when deductions exceed Rs. 3.75L–4L (income-dependent)
+
+DEDUCTIONS/EXEMPTIONS — OLD vs NEW REGIME
+
+Category                    | Old Regime | New Regime
+----------------------------|------------|------------
+Standard deduction (salary) | Rs. 50,000 | Rs. 75,000
+Section 80C                 | YES (1.5L) | NO
+Section 80CCD(1B) NPS extra | YES (50K)  | NO
+Section 80CCD(2) Employer   | YES        | YES (up to 14% of salary)
+Section 80D health insurance| YES        | NO
+Section 24(b) home loan int | YES (2L)   | YES (let-out only, no cap)
+HRA exemption (10(13A))     | YES        | NO
+LTA exemption               | YES        | NO
+Section 80TTA/80TTB interest| YES        | NO
+Section 80E education loan  | YES        | NO
+Section 80G donations       | YES        | NO
+Section 80GG rent (no HRA)  | YES        | NO
+Gratuity exemption          | YES        | YES
+Leave encashment            | YES        | YES
+VRS exemption               | YES        | YES
+
+BREAKEVEN ANALYSIS (approximate, FY 2025-26)
+For salary income only (no other income):
+
+Gross Salary    | Min Deductions to make Old Regime better
+----------------|------------------------------------------
+Rs. 10,00,000  | ~Rs. 3,00,000 in deductions
+Rs. 15,00,000  | ~Rs. 3,50,000 in deductions
+Rs. 20,00,000  | ~Rs. 4,00,000 in deductions
+Rs. 30,00,000  | ~Rs. 4,50,000 in deductions
+Above Rs. 50L  | Old regime rarely better (surcharge advantage)
+
+SWITCHING REGIME
+  Salaried individuals: Can switch every year via employer declaration or at ITR filing
+  Business/Professional income (ITR-3/4): Can switch ONLY ONCE from new to old regime
+  After switching back to old regime with business income: Cannot switch again to new regime
+
+PRACTICAL TIPS
+  - If you have a home loan with high interest (Rs. 1.5L+) AND Rs. 80C maxed AND 80D:
+    Old regime is likely better
+  - If you are a first-time taxpayer / young professional with no deductions:
+    New regime is almost certainly better
+  - If income is below Rs. 12.75L: New regime = zero tax, old regime has some tax
+  - Employer NPS (CCD2) is the one deduction available in BOTH regimes — always utilise it

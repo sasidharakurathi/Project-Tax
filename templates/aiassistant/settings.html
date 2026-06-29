@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}AI Settings — TaxPilot AI{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+  <h1 class="text-2xl font-bold tracking-tight">AI Assistant Settings</h1>
+  <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+    Configure your AI provider. Your API key is stored encrypted on this machine.
+  </p>
+</div>
+
+<!-- Status card -->
+{% if credential %}
+<div class="mb-6 rounded-2xl border p-5
+  {% if credential.validated_ok %}border-emerald-200 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950/30
+  {% elif credential.has_key %}border-amber-200 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/30
+  {% else %}border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900{% endif %}">
+  <div class="flex items-center gap-3">
+    <span class="text-xl
+      {% if credential.validated_ok %}text-emerald-500
+      {% elif credential.has_key %}text-amber-500
+      {% else %}text-slate-400{% endif %}">
+      {% if credential.validated_ok %}✓{% elif credential.has_key %}⚠{% else %}○{% endif %}
+    </span>
+    <div>
+      <p class="font-medium">
+        {% if credential.validated_ok %}
+          {{ credential.get_provider_display }} — Connected
+        {% elif credential.has_key %}
+          {{ credential.get_provider_display }} — Key saved, not yet validated
+        {% else %}
+          No API key configured
+        {% endif %}
+      </p>
+      {% if credential.last_validated_at %}
+      <p class="text-xs text-slate-400">Last validated: {{ credential.last_validated_at|date:"d M Y H:i" }}</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<!-- API key form -->
+<div class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+  <h2 class="mb-4 text-sm font-semibold text-slate-500 dark:text-slate-400">Provider Configuration</h2>
+  <form method="post" class="space-y-5">
+    {% csrf_token %}
+
+    <div>
+      <label class="mb-1.5 block text-sm font-medium">Provider</label>
+      {{ form.provider }}
+    </div>
+
+    <div>
+      <label class="mb-1.5 block text-sm font-medium">API Key</label>
+      {{ form.api_key }}
+      <p class="mt-1 text-xs text-slate-400">
+        Get your free Gemini key at
+        <a href="https://aistudio.google.com/app/apikey" target="_blank"
+           class="text-indigo-500 hover:underline">aistudio.google.com</a>.
+        The key is encrypted before storage and never transmitted outside this machine.
+      </p>
+    </div>
+
+    <div>
+      <label class="mb-1.5 block text-sm font-medium">Model override
+        <span class="font-normal text-slate-400">(optional)</span>
+      </label>
+      {{ form.model_override }}
+      <p class="mt-1 text-xs text-slate-400">
+        Auto-selects between <code>gemma-4-31b-it</code> and <code>gemma-4-26b-a4b-it</code>
+        to stay within rate limits. Override only if you have a specific preference.
+      </p>
+    </div>
+
+    <button type="submit"
+            class="rounded-xl bg-indigo-600 px-5 py-2 text-sm font-medium text-white hover:bg-indigo-500">
+      Save &amp; Validate
+    </button>
+  </form>
+</div>
+
+<!-- Rate limit usage -->
+<div class="mt-6 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+  <h2 class="mb-3 text-sm font-semibold text-slate-500 dark:text-slate-400">Daily API Usage (free tier: 1,500 req/day per model)</h2>
+  {% if daily_usage %}
+  <div class="space-y-3">
+    {% for model_id, used in daily_usage.items %}
+    <div>
+      <div class="mb-1 flex justify-between text-xs">
+        <span class="font-mono text-slate-500">{{ model_id }}</span>
+        <span class="tabular-nums">{{ used }} / 1500</span>
+      </div>
+      <div class="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800">
+        <div class="h-1.5 rounded-full
+          {% if used > 1350 %}bg-rose-500{% elif used > 900 %}bg-amber-400{% else %}bg-indigo-500{% endif %}"
+             style="width: {% widthratio used 1500 100 %}%"></div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="text-sm text-slate-400">No usage data yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

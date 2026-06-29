@@ -15,6 +15,7 @@ urlpatterns = [
     path("income/", include("apps.income.urls")),
     path("investments/", include("apps.investments.urls")),
     path("expenses/", include("apps.expenses.urls")),
+    path("ai/", include("apps.aiassistant.urls")),
 ]
 
 if settings.DEBUG:

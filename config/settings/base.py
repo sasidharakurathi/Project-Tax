@@ -56,8 +56,9 @@ LOCAL_APPS = [
     "apps.income",        # Phase 2: salary records, freelance invoices
     "apps.investments",   # Phase 2: 80C/80D/NPS/home-loan deduction tracking
     "apps.expenses",      # Phase 2: manual cash/non-bank expense entries
+    "apps.aiassistant",   # Phase 3: AI assistant, RAG, tool calling
     # Future bounded contexts:
-    # "apps.gst", "apps.compliance", "apps.aiassistant", "apps.reports",
+    # "apps.gst", "apps.compliance", "apps.reports",
 ]
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
@@ -159,12 +160,17 @@ CELERY_TASK_ALWAYS_EAGER = env.bool("CELERY_TASK_ALWAYS_EAGER", default=False)
 CELERY_TIMEZONE = TIME_ZONE
 
 # ---------------------------------------------------------------------------
-# Local AI (no data ever leaves the machine).
+# AI Assistant (Phase 3)
 # ---------------------------------------------------------------------------
-AI_PROVIDER = env("AI_PROVIDER", default="ollama")
+# Primary models via Gemini API (free tier: 15 RPM, 1500 RPD, unlimited TPM).
+GEMINI_PRIMARY_MODEL = env("GEMINI_PRIMARY_MODEL", default="gemma-4-31b-it")
+GEMINI_SECONDARY_MODEL = env("GEMINI_SECONDARY_MODEL", default="gemma-4-26b-a4b-it")
+GEMINI_RPM_LIMIT = env.int("GEMINI_RPM_LIMIT", default=15)
+GEMINI_RPD_LIMIT = env.int("GEMINI_RPD_LIMIT", default=1500)
+# Future providers slot in here via env vars (no code changes needed).
 OLLAMA_BASE_URL = env("OLLAMA_BASE_URL", default="http://localhost:11434")
-AI_DEFAULT_MODEL = env("AI_DEFAULT_MODEL", default="qwen2.5:3b-instruct")
 VECTOR_STORE_DIR = BASE_DIR / "vector_store"
+TAX_DOCS_DIR = BASE_DIR / "data" / "tax_docs"
 
 # Field-level encryption key for sensitive PII (PAN, account numbers).
 FIELD_ENCRYPTION_KEY = env("FIELD_ENCRYPTION_KEY", default="")

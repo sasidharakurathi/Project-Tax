@@ -1,0 +1,94 @@
+DEDUCTION LIMITS — CHAPTER VI-A (OLD REGIME ONLY unless noted)
+FY 2024-25 and FY 2025-26
+================================================================
+
+SECTION 80C — Aggregate limit Rs. 1,50,000
+  Eligible investments:
+  - ELSS Mutual Funds (3-year lock-in)
+  - PPF (Public Provident Fund) — 15-year
+  - EPF (Employee Provident Fund — employee share)
+  - LIC premium (life insurance)
+  - NSC (National Savings Certificate)
+  - 5-Year Tax Saver Fixed Deposit (banks/post office)
+  - Sukanya Samriddhi Yojana
+  - NPS contribution within 80C (employee share — Tier I)
+  - Tuition fees for up to 2 children (full-time education)
+  - Home loan principal repayment
+  - ULIP (Unit Linked Insurance Plan)
+  Note: 80C, 80CCC, 80CCD(1) combined limit is Rs. 1,50,000
+
+SECTION 80CCD(1B) — Additional NPS: Rs. 50,000 (OVER and ABOVE 80C limit)
+  - Contributions to NPS Tier-I account by individual
+  - This is in addition to Rs. 1,50,000 under 80C
+  - Total maximum 80C + 80CCD(1B) = Rs. 2,00,000
+
+SECTION 80CCD(2) — Employer NPS contribution (available in NEW REGIME too)
+  - Up to 10% of salary (Basic + DA) for private sector employees
+  - Up to 14% for Central Government employees (from FY 2024-25)
+  - No monetary cap — purely percentage-based
+
+SECTION 80D — Health Insurance Premiums
+  Self + Family (below 60):         Rs. 25,000
+  Self + Family (self is 60+):      Rs. 50,000
+  Parents (below 60):               Rs. 25,000
+  Parents (60+ years):              Rs. 50,000
+  Maximum (self below 60, parents 60+): Rs. 75,000
+  Maximum (self 60+, parents 60+):  Rs. 1,00,000
+  Preventive health check-up:       Rs. 5,000 (within above limits)
+  Note: Cash payment not allowed except preventive checkup
+
+SECTION 24(b) — Home Loan Interest
+  Self-occupied property:           Rs. 2,00,000 per year
+  Let-out property:                 No cap (actual interest; set-off limit Rs. 2L against other income)
+  Pre-construction interest:        1/5th per year for 5 years post-possession
+  Note: 24(b) for let-out property is allowed in NEW REGIME too
+
+SECTION 80E — Education Loan Interest
+  Limit: No upper cap
+  Duration: 8 years from year of repayment start (or until fully repaid, whichever earlier)
+  Eligible: Loans for higher education of self, spouse, children, or student for whom taxpayer is guardian
+  Lender: Must be financial institution or approved charitable institution
+
+SECTION 80TTA — Savings Account Interest (below 60 years)
+  Limit: Rs. 10,000
+  Eligible: Interest from savings accounts with banks, co-operative banks, post offices
+  NOT eligible: FD interest, RD interest, corporate deposits
+
+SECTION 80TTB — Savings + FD Interest for SENIOR CITIZENS (60+ years)
+  Limit: Rs. 50,000
+  Eligible: All interest income from banks, co-op banks, post offices (including FDs, RDs)
+  Note: 80TTB replaces 80TTA for senior citizens
+
+SECTION 80G — Donations
+  100% deduction (no limit):        PM Relief Fund, National Defence Fund, etc.
+  50% deduction (no limit):         Jawaharlal Nehru Memorial Fund, Rajiv Gandhi Foundation
+  100% with 10% of GTI limit:       Approved charitable trusts
+  50% with 10% of GTI limit:        Most other approved institutions
+  Note: Cash donations above Rs. 2,000 not eligible; must be by cheque/DD/online
+
+SECTION 80GG — Rent Paid (no HRA received)
+  Least of:
+  a) Actual rent minus 10% of total income
+  b) Rs. 5,000 per month (Rs. 60,000 per year)
+  c) 25% of total income
+  Condition: Should not own a house at place of employment; no HRA from employer
+
+SECTION 80U — Disability (self)
+  Normal disability (40-80%):       Rs. 75,000
+  Severe disability (80%+):         Rs. 1,25,000
+
+SECTION 80DD — Dependent Disability
+  Normal disability (40-80%):       Rs. 75,000
+  Severe disability (80%+):         Rs. 1,25,000
+
+SECTION 80DDB — Medical Treatment (specified diseases)
+  Below 60 years:                   Rs. 40,000
+  60+ years:                        Rs. 1,00,000
+  Specified diseases: Cancer, neurological diseases, AIDS, chronic renal failure, etc.
+
+SECTION 10(13A) — HRA Exemption (Old Regime — salaried with HRA component)
+  Minimum of:
+  a) Actual HRA received
+  b) Rent paid minus 10% of salary (Basic + DA)
+  c) 50% of salary if metro (Delhi/Mumbai/Kolkata/Chennai), else 40%
+  Note: Not available in new regime

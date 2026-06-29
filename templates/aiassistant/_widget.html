@@ -1,0 +1,263 @@
+{% load humanize %}
+{# Floating AI chat widget — included in base.html on every page. #}
+{# Uses Alpine.js for open/close state and fetch() for the chat API. #}
+
+<div
+  x-data="taxPilotChat()"
+  x-init="init()"
+  class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3"
+>
+
+  {# ── Chat panel ─────────────────────────────────────────────── #}
+  <div
+    x-show="open"
+    x-transition:enter="transition ease-out duration-200"
+    x-transition:enter-start="opacity-0 translate-y-4 scale-95"
+    x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+    x-transition:leave="transition ease-in duration-150"
+    x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+    x-transition:leave-end="opacity-0 translate-y-4 scale-95"
+    x-cloak
+    class="flex w-[22rem] flex-col rounded-2xl border border-slate-200 bg-white shadow-2xl
+           dark:border-slate-700 dark:bg-slate-900"
+    style="max-height: 70vh;"
+  >
+
+    {# Header #}
+    <div class="flex items-center justify-between rounded-t-2xl border-b border-slate-100
+                bg-indigo-600 px-4 py-3 dark:border-slate-700">
+      <div class="flex items-center gap-2">
+        <span class="grid h-7 w-7 place-items-center rounded-lg bg-white/20 text-white text-sm font-bold">₹</span>
+        <div>
+          <p class="text-sm font-semibold text-white">TaxPilot AI</p>
+          <p class="text-xs text-indigo-200" x-text="statusLabel"></p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1">
+        <button @click="newChat()"
+                title="New conversation"
+                class="rounded-lg p-1.5 text-white/70 hover:bg-white/10 hover:text-white text-xs">
+          ✦
+        </button>
+        <a href="/ai/settings/"
+           title="AI Settings"
+           class="rounded-lg p-1.5 text-white/70 hover:bg-white/10 hover:text-white text-xs">
+          ⚙
+        </a>
+        <button @click="open = false"
+                class="rounded-lg p-1.5 text-white/70 hover:bg-white/10 hover:text-white">
+          ✕
+        </button>
+      </div>
+    </div>
+
+    {# Messages #}
+    <div
+      x-ref="messages"
+      class="flex-1 overflow-y-auto px-4 py-3 space-y-3"
+      style="min-height: 200px;"
+    >
+      <template x-if="messages.length === 0">
+        <div class="py-6 text-center">
+          <p class="text-2xl mb-2">🇮🇳</p>
+          <p class="text-sm font-medium text-slate-600 dark:text-slate-300">Your Indian Tax Assistant</p>
+          <p class="mt-1 text-xs text-slate-400 dark:text-slate-500">
+            Ask anything — regime comparison, deductions,<br>advance tax, or "show my salary income".
+          </p>
+          <div class="mt-3 flex flex-wrap justify-center gap-1.5">
+            <template x-for="hint in hints" :key="hint">
+              <button @click="sendHint(hint)"
+                      class="rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5
+                             text-xs text-indigo-700 hover:bg-indigo-100 dark:border-indigo-800
+                             dark:bg-indigo-950/40 dark:text-indigo-300"
+                      x-text="hint">
+              </button>
+            </template>
+          </div>
+        </div>
+      </template>
+
+      <template x-for="(msg, idx) in messages" :key="idx">
+        <div :class="msg.role === 'user' ? 'flex justify-end' : 'flex justify-start'">
+          <div :class="msg.role === 'user'
+                 ? 'max-w-[80%] rounded-2xl rounded-br-sm bg-indigo-600 px-3 py-2 text-sm text-white'
+                 : 'max-w-[90%] rounded-2xl rounded-bl-sm border border-slate-100 bg-slate-50 px-3 py-2 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'">
+            <div x-html="formatMsg(msg.content)" class="prose-sm leading-relaxed whitespace-pre-wrap break-words"></div>
+            <template x-if="msg.tools && msg.tools.length">
+              <p class="mt-1 text-xs opacity-50" x-text="'Used: ' + msg.tools.join(', ')"></p>
+            </template>
+          </div>
+        </div>
+      </template>
+
+      {# Thinking indicator #}
+      <template x-if="thinking">
+        <div class="flex justify-start">
+          <div class="rounded-2xl rounded-bl-sm border border-slate-100 bg-slate-50 px-3 py-2
+                      dark:border-slate-700 dark:bg-slate-800">
+            <span class="inline-flex gap-1">
+              <span class="h-1.5 w-1.5 rounded-full bg-indigo-400 animate-bounce" style="animation-delay:0ms"></span>
+              <span class="h-1.5 w-1.5 rounded-full bg-indigo-400 animate-bounce" style="animation-delay:150ms"></span>
+              <span class="h-1.5 w-1.5 rounded-full bg-indigo-400 animate-bounce" style="animation-delay:300ms"></span>
+            </span>
+          </div>
+        </div>
+      </template>
+    </div>
+
+    {# Input #}
+    <div class="border-t border-slate-100 px-3 py-2.5 dark:border-slate-700">
+      <div class="flex items-end gap-2">
+        <textarea
+          x-ref="input"
+          x-model="draft"
+          @keydown.enter.prevent="if (!$event.shiftKey) send()"
+          placeholder="Ask about your taxes…"
+          rows="1"
+          class="flex-1 resize-none rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm
+                 focus:border-indigo-400 focus:outline-none dark:border-slate-600 dark:bg-slate-800
+                 dark:text-slate-100 dark:placeholder-slate-500"
+          style="max-height: 96px; overflow-y: auto;"
+        ></textarea>
+        <button
+          @click="send()"
+          :disabled="thinking || !draft.trim()"
+          class="rounded-xl bg-indigo-600 px-3 py-2 text-sm font-medium text-white
+                 hover:bg-indigo-500 disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          ↑
+        </button>
+      </div>
+      <p class="mt-1 text-center text-xs text-slate-300 dark:text-slate-600">
+        Enter to send · Shift+Enter for newline
+      </p>
+    </div>
+  </div>
+
+  {# ── Bubble button ───────────────────────────────────────────── #}
+  <button
+    @click="open = !open"
+    class="relative grid h-14 w-14 place-items-center rounded-full bg-indigo-600 text-white
+           shadow-lg hover:bg-indigo-500 active:scale-95 transition-transform"
+    title="TaxPilot AI"
+  >
+    <span x-show="!open" class="text-xl font-bold">₹</span>
+    <span x-show="open" x-cloak class="text-lg">✕</span>
+    <span x-show="unread > 0" x-cloak
+          class="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center
+                 rounded-full bg-rose-500 text-xs font-bold"
+          x-text="unread"></span>
+  </button>
+</div>
+
+<script>
+function taxPilotChat() {
+  return {
+    open: false,
+    draft: '',
+    messages: [],
+    thinking: false,
+    conversationId: null,
+    unread: 0,
+    hints: [
+      'Which tax regime is better for me?',
+      'How much 80C headroom do I have?',
+      'Show my salary income this year',
+      'Calculate my advance tax',
+    ],
+
+    get statusLabel() {
+      if (this.thinking) return 'Thinking…';
+      if (this.conversationId) return 'Active session';
+      return 'Ask me anything';
+    },
+
+    init() {
+      this.$watch('open', val => {
+        if (val) {
+          this.unread = 0;
+          this.$nextTick(() => this.$refs.input && this.$refs.input.focus());
+        }
+      });
+    },
+
+    scrollToBottom() {
+      this.$nextTick(() => {
+        const el = this.$refs.messages;
+        if (el) el.scrollTop = el.scrollHeight;
+      });
+    },
+
+    formatMsg(text) {
+      // Bold **text**, inline code `code`, preserve line breaks
+      return text
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/`([^`]+)`/g, '<code class="rounded bg-slate-100 px-1 text-xs dark:bg-slate-700">$1</code>')
+        .replace(/\n/g, '<br>');
+    },
+
+    sendHint(hint) {
+      this.draft = hint;
+      this.send();
+    },
+
+    newChat() {
+      this.messages = [];
+      this.conversationId = null;
+    },
+
+    async send() {
+      const text = this.draft.trim();
+      if (!text || this.thinking) return;
+
+      this.draft = '';
+      this.messages.push({ role: 'user', content: text });
+      this.thinking = true;
+      this.scrollToBottom();
+
+      try {
+        const resp = await fetch('/ai/chat/', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': this.getCsrf(),
+          },
+          body: JSON.stringify({
+            message: text,
+            conversation_id: this.conversationId,
+            current_url: window.location.pathname,
+            financial_year: '',
+          }),
+        });
+
+        const data = await resp.json();
+        this.conversationId = data.conversation_id;
+
+        this.messages.push({
+          role: 'assistant',
+          content: data.reply || data.error || 'No response received.',
+          tools: data.tools_used || [],
+          degraded: data.is_degraded || false,
+        });
+
+        if (!this.open) this.unread++;
+      } catch (err) {
+        this.messages.push({
+          role: 'assistant',
+          content: 'Connection error. Please try again.',
+          degraded: true,
+        });
+      } finally {
+        this.thinking = false;
+        this.scrollToBottom();
+      }
+    },
+
+    getCsrf() {
+      const cookie = document.cookie.split(';').find(c => c.trim().startsWith('csrftoken='));
+      return cookie ? cookie.split('=')[1].trim() : '';
+    },
+  };
+}
+</script>

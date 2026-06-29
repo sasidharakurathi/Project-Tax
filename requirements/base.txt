@@ -27,8 +27,7 @@ argon2-cffi==23.1.0
 django-htmx==1.21.0
 whitenoise==6.8.2
 
-# ---- Local AI / RAG (optional at runtime) ----
-# Installed lazily; the AI layer degrades gracefully if these are absent.
-# ollama==0.4.4
-# chromadb==0.5.23
-# sentence-transformers==3.3.1
+# ---- AI / RAG (Phase 3) ----
+google-generativeai==0.8.4
+chromadb==0.6.3
+cryptography==44.0.2
