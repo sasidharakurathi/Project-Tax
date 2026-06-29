@@ -162,9 +162,11 @@ class GeminiProvider(AbstractProvider):
                 model_used=model_id,
             )
 
-        # Extract text response
+        # Extract text response — skip thought/reasoning parts (thinking models)
         text = ""
         for part in response.candidates[0].content.parts:
+            if getattr(part, "thought", False):
+                continue
             if hasattr(part, "text") and part.text:
                 text += part.text
 
@@ -214,6 +216,8 @@ class GeminiProvider(AbstractProvider):
 
         text = ""
         for part in response.candidates[0].content.parts:
+            if getattr(part, "thought", False):
+                continue
             if hasattr(part, "text") and part.text:
                 text += part.text
 
