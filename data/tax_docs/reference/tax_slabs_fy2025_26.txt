@@ -1,0 +1,67 @@
+INCOME TAX SLABS — FY 2025-26 (AY 2026-27)
+Governed by Income Tax Act, 1961 (last year before IT Act 2025 took effect)
+ITR filing deadline: July 31, 2026 (non-audit), October 31, 2026 (audit)
+
+============================
+NEW TAX REGIME (DEFAULT)
+============================
+Basic exemption limit: Rs. 4,00,000
+
+Income Slab                 Rate
+Up to Rs. 4,00,000          Nil
+Rs. 4,00,001 – 8,00,000     5%
+Rs. 8,00,001 – 12,00,000    10%
+Rs. 12,00,001 – 16,00,000   15%
+Rs. 16,00,001 – 20,00,000   20%
+Rs. 20,00,001 – 24,00,000   25%
+Above Rs. 24,00,000         30%
+
+Standard deduction (salaried): Rs. 75,000
+Section 87A rebate: Rs. 60,000 (net tax up to Rs. 60,000 fully rebated → zero tax for income up to Rs. 12,75,000 after standard deduction)
+Important: Section 87A rebate is NOT available against tax on special-rate income (LTCG, STCG, etc.) — settled in Finance Act 2025.
+
+Deductions allowed in new regime: Standard deduction Rs. 75,000 only. Section 80CCD(2) employer NPS (up to 14% govt / 10% private). All other Chapter VI-A deductions NOT available.
+
+============================
+OLD TAX REGIME
+============================
+Basic exemption limit:
+  - Below 60 years: Rs. 2,50,000
+  - Senior citizens (60–79): Rs. 3,00,000
+  - Super senior citizens (80+): Rs. 5,00,000
+
+Income Slab                 Rate
+Up to basic exemption       Nil
+Next Rs. 2,50,000           5%
+Rs. 5,00,001 – 10,00,000    20%
+Above Rs. 10,00,000         30%
+
+Standard deduction (salaried): Rs. 50,000
+Section 87A rebate: Rs. 12,500 (for net taxable income up to Rs. 5,00,000 → zero tax)
+HRA, LTA, Section 80C, 80D, 80E, home loan interest, and all Chapter VI-A deductions available.
+
+============================
+SURCHARGE (BOTH REGIMES)
+============================
+Income up to Rs. 50 lakh:      Nil
+Rs. 50 lakh – Rs. 1 crore:     10% of tax
+Rs. 1 crore – Rs. 2 crore:     15% of tax
+Rs. 2 crore – Rs. 5 crore:     25% of tax
+Above Rs. 5 crore:
+  New regime: 25% of tax
+  Old regime: 37% of tax
+
+Health and Education Cess: 4% on (income tax + surcharge)
+
+============================
+MARGINAL RELIEF
+============================
+Available where surcharge causes total tax to exceed the marginal income above the threshold.
+
+============================
+REGIME SWITCHING RULES
+============================
+- New regime is default from FY 2023-24 onwards.
+- Salaried individuals can switch once per year at time of filing ITR.
+- Business/profession taxpayers who once opt out of new regime cannot return to it (except once).
+- Employer deducts TDS based on employee's declared regime preference at start of year.

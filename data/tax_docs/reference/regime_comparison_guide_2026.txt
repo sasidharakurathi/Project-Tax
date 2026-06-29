@@ -1,0 +1,97 @@
+OLD vs NEW TAX REGIME — DECISION GUIDE FY 2025-26 AND FY 2026-27
+(Slabs identical for both years; new IT Act 2025 in force from FY 2026-27)
+
+============================
+QUICK COMPARISON TABLE
+============================
+
+Feature                     Old Regime              New Regime (DEFAULT)
+Basic exemption             Rs. 2.5L / 3L / 5L      Rs. 4,00,000
+Standard deduction          Rs. 50,000               Rs. 75,000
+Tax-free income limit       Up to Rs. 5L (with 87A)  Up to Rs. 12.75L (with 87A)
+Section 80C/123             Up to Rs. 1.5L           Not available
+Section 80D/126             Up to Rs. 25,000+        Not available
+HRA exemption               Available                Not available
+Home loan interest (24b)    Up to Rs. 2L             Not available (own property)
+NPS 80CCD(1B) / Sec 124     Rs. 50,000 extra         Not available
+NPS employer 80CCD(2)       Available                AVAILABLE (this one stays)
+Surcharge above Rs. 5 cr    37%                      25% (capped)
+
+============================
+WHEN NEW REGIME IS BETTER
+============================
+
+1. Income below Rs. 12 lakh: Tax is zero anyway under new regime (87A rebate) — no need for deductions.
+2. No significant investments: If 80C/123 investments are less than Rs. 1 lakh, new regime usually wins.
+3. No HRA: Living in own house or company accommodation → no HRA benefit to lose.
+4. No home loan: If no self-occupied property loan, losing the Rs. 2L interest deduction doesn't matter.
+5. Income above Rs. 5 crore: New regime's 25% surcharge cap vs old regime's 37% saves significantly.
+
+============================
+WHEN OLD REGIME IS BETTER
+============================
+
+1. High deductions: If total deductions (80C + 80D + HRA + 24b + 80CCD1B + others) exceed ~Rs. 4 lakh.
+2. HRA + home loan: Dual benefit of HRA + home loan interest can make old regime compelling.
+3. Multiple deduction sections: Donations, education loan interest, disability deductions all add up.
+
+============================
+BREAKEVEN ANALYSIS
+============================
+
+For income Rs. 12–15 lakh range:
+Old regime tax-free with ~Rs. 3.5L+ in deductions (80C+80D+HRA+24b combined)
+Below that threshold of deductions → new regime saves more.
+
+For income Rs. 15–20 lakh:
+Need ~Rs. 4.5L+ in total deductions for old regime to match new regime.
+
+For income Rs. 20–50 lakh:
+Old regime may win ONLY with maximum 80C + 80D + 80CCD1B + full HRA + Rs.2L home loan interest.
+Combined max: Rs.1.5L + Rs.0.5L + Rs.1L (HRA typical) + Rs.2L = Rs.5L deductions.
+If you have all of these, compare actual tax before deciding.
+
+============================
+HOW TO CALCULATE REGIME DIFFERENCE
+============================
+
+Step 1: Calculate total old-regime deductions
+  = 80C (max Rs.1.5L) + 80CCD1B (max Rs.50K) + 80D + HRA exempt amount + 24(b) + others
+
+Step 2: Old regime tax = tax on (income - Rs.50K std - all deductions) at old slabs - 87A rebate
+
+Step 3: New regime tax = tax on (income - Rs.75K std) at new slabs - Clause 156 rebate
+
+Step 4: Saving = Old regime tax - New regime tax
+  Positive = new regime better
+  Negative = old regime better
+
+============================
+SWITCHING AND DEADLINES
+============================
+
+Salaried employees: Can declare preferred regime to employer at start of year.
+Switch at ITR filing: Salaried can switch to whichever regime is better at filing time.
+Business income taxpayers: Once opt out of new regime, cannot return (except once).
+Default if no declaration: New regime is assumed.
+
+============================
+REGIME COMPARISON FOR COMMON INCOME LEVELS
+============================
+
+Income Rs. 8 lakh (new regime): Tax = Rs.20,000; after rebate Rs.0 (zero tax)
+Income Rs. 8 lakh (old regime): Tax after 80C Rs.1.5L = Rs.0 (zero tax if investment done)
+
+Income Rs. 15 lakh (new regime): Tax = Rs.1,50,000 + 4% cess = Rs.1,56,000
+Income Rs. 15 lakh (old regime with max deductions Rs.3.5L): Tax ≈ Rs.1,30,000 + 4% cess = Rs.1,35,200
+  → Old regime slightly better at Rs.15L with good deductions
+
+Income Rs. 20 lakh (new regime): Tax = Rs.3,00,000 + 4% cess = Rs.3,12,000
+Income Rs. 20 lakh (old regime with Rs.4.5L deductions): Tax ≈ Rs.2,91,500 + 4% cess = Rs.3,03,160
+  → Old regime marginally better only with maximum deductions; negligible difference
+
+Income Rs. 30 lakh (new regime): Tax = Rs.6,00,000 + 4% cess = Rs.6,24,000
+Income Rs. 30 lakh (old regime max deductions): Tax ≈ Rs.5,57,500 + 4% cess = Rs.5,79,800
+  → Old regime better only with all deductions claimed
+
+Income Rs. 50 lakh+ (no home loan, no HRA): New regime almost always wins.

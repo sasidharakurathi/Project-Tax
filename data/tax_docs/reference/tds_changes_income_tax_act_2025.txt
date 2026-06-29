@@ -1,0 +1,95 @@
+TDS AND TCS CHANGES FROM APRIL 1, 2026
+Income Tax Act, 2025 — Effective from April Year (Tax Year) 2026-27
+
+============================
+MAJOR STRUCTURAL CHANGE
+============================
+
+Old Act (IT Act 1961): TDS governed by Sections 192-196D (multiple individual sections per payment type)
+New Act (IT Act 2025): TDS consolidated under 3 master sections:
+  Section 392 — TDS on salary (replaces Section 192)
+  Section 393 — TDS on all non-salary payments to residents and non-residents
+  Section 394 — TCS (Tax Collected at Source)
+
+Payment codes: New numeric codes 1001–1067 now used in TDS filings instead of section numbers.
+
+============================
+SALARY TDS APPLICABILITY
+============================
+
+Section 392(1) — Salary TDS from April 2026 onwards (previously Section 192)
+Key rule: The date of PAYMENT determines which act governs, not the month of accrual.
+  - Salary paid up to March 31, 2026: Governed by Section 192 (old act)
+  - Salary paid from April 1, 2026 onwards: Governed by Section 392(1) (new act)
+
+Employer must deduct TDS based on employee's chosen regime (new = default, old = must declare)
+Employee can declare intended regime to employer at start of year; can change once before year-end.
+
+============================
+FORM NUMBER CHANGES
+============================
+
+Old Form  | New Form | Purpose
+Form 16   | Form 130 | Annual TDS certificate for salaried employees (from employer)
+Form 16A  | Form 131 | TDS certificate for non-salary payments (bank FD, professional fees, etc.)
+Form 26Q  | Form 138 | Quarterly TDS return for non-salary payments
+Form 24Q  | New Form 138 (salary) | Quarterly salary TDS return
+Form 27D  | Form 133 | TDS correction statement
+Form 3CD  | Form 26  | Tax audit report
+Form 26AS | Now integrated into AIS (Annual Information Statement) — primary reconciliation tool
+
+============================
+TCS RATE CHANGES FROM APRIL 2026
+============================
+
+Category                    Old Rate    New Rate
+Alcoholic liquor            1%          2%
+Scrap metal                 1%          2%
+Coal, lignite, iron ore     1%          2%
+Tendu leaves                5%          2%
+Timber                      2.5%        2%
+LRS (education/medical)     5%          2%
+Overseas tour packages      5%/20%      Flat 2%
+Motor vehicles (>10L)       1%          1% (unchanged)
+Goods/services abroad (LRS) 20% (>7L)  2% (simplified)
+
+============================
+KEY COMPLIANCE CHANGES
+============================
+
+Binding CBDT guidelines: Section 400(2) of IT Act 2025 — CBDT circulars on TDS/TCS are mandatory, not advisory. Non-compliance treated same as statutory violation.
+
+Automated LDC (Lower Deduction Certificate): Lower/nil TDS certificates are now processed through automated eligibility without manual officer sign-off.
+
+TDS correction timeline: Correction returns must be filed within 2 years from end of financial year original return was due (previously longer window).
+
+Tax Audit Form 26 (old Form 3CD): Must now disclose exact counts and monetary amounts of unreported TDS/TCS transactions — previously a yes/no declaration.
+
+MACT interest: Interest awarded by Motor Accident Claims Tribunal is now fully exempt from tax.
+
+============================
+SECTION MAPPING REFERENCE
+============================
+
+Old Section  | New Section | Payment Type
+192          | 392(1)      | Salary
+194A         | 393         | Interest (bank/FD)
+194C         | 393         | Contractor/sub-contractor payments
+194J         | 393         | Professional/technical fees
+194H         | 393         | Commission/brokerage
+194I         | 393         | Rent (plant/machinery ≥ Rs.2.4L/year)
+194IA        | 393         | Sale of immovable property (buyer deducts, ≥50L)
+194IB        | 393         | Rent by individual/HUF (≥Rs.50,000/month)
+194N         | 393         | Cash withdrawal (banks, >Rs.1cr)
+194Q         | 393         | Purchase of goods (>Rs.50L/year)
+195          | 393         | Payments to non-residents
+
+============================
+SENIOR CITIZEN TDS RELIEF
+============================
+
+TDS threshold for senior citizens (60+) on bank interest DOUBLED:
+Old limit: Rs. 50,000 per year (bank FD interest, Section 194A)
+New limit: Rs. 1,00,000 per year under IT Act 2025
+Interest below this threshold: No TDS deducted by bank
+Senior citizens can still file Form 15H for nil TDS below taxable limit.

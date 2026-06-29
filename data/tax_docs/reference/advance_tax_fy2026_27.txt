@@ -1,0 +1,76 @@
+ADVANCE TAX — FY 2026-27
+Sections 424 and 425 of Income Tax Act, 2025 (previously Sections 234B and 234C of IT Act 1961)
+
+============================
+WHO MUST PAY ADVANCE TAX
+============================
+
+Advance tax is mandatory if estimated tax liability (after TDS) is Rs. 10,000 or more in a financial year.
+Includes: salaried individuals with other income, business income, capital gains, rental income, freelancers, NRIs.
+Salaried individuals whose entire tax is covered by employer TDS (Section 392, previously 192) are generally exempt.
+
+============================
+DUE DATES AND INSTALLMENTS — FY 2026-27
+============================
+
+Installment  |  Due Date           |  Cumulative % to Pay
+1st          |  June 15, 2026      |  At least 15%
+2nd          |  September 15, 2026 |  At least 45%
+3rd          |  December 15, 2026  |  At least 75%
+4th          |  March 15, 2027     |  100%
+
+IMPORTANT — JUNE 2026 INSTALLMENT:
+The first installment (June 15, 2026) deadline has already passed or is very near.
+If 1st installment missed: interest under Section 425 applies.
+Grace rule: If at least 12% of total tax paid by June 15 and 36% by September 15, no interest under Section 425 for those installments.
+
+============================
+HOW TO CALCULATE ADVANCE TAX
+============================
+
+Step 1: Estimate total income for FY 2026-27 from all sources
+Step 2: Subtract applicable deductions (old regime) or standard deduction (new regime)
+Step 3: Calculate tax on net taxable income using applicable slab rates
+Step 4: Add surcharge (if applicable) + 4% cess
+Step 5: Subtract TDS already deducted (from salary, FD interest, etc.)
+Step 6: If remaining tax ≥ Rs. 10,000 → advance tax must be paid
+
+============================
+INTEREST FOR NON-PAYMENT (SECTIONS 424 AND 425)
+============================
+
+Section 424 (old Section 234B) — Interest for non-payment of advance tax:
+If less than 90% of final tax paid as advance tax by March 31
+Interest: 1% per month on shortfall from April 1 to date of actual payment
+
+Section 425 (old Section 234C) — Interest for deferment of installments:
+1st installment (June 15): 1% per month if less than 12% paid (3 months interest)
+2nd installment (Sep 15): 1% per month if cumulative less than 36% (3 months)
+3rd installment (Dec 15): 1% per month if cumulative less than 75% (3 months)
+4th installment (Mar 15): 1% per month if balance not paid (1 month)
+
+Capital gains arising after due date of last installment: Can be paid in remaining installments without Section 425 interest.
+
+============================
+ADVANCE TAX FOR SENIOR CITIZENS
+============================
+
+Senior citizens (60+) with no business/profession income: EXEMPT from advance tax.
+They pay self-assessment tax when filing ITR.
+
+============================
+HOW TO PAY ADVANCE TAX
+============================
+
+Online at: incometax.gov.in → e-Pay Tax
+Challan: ITNS 280
+Select: Advance Tax (100)
+Payment via: Net banking, UPI, credit/debit card, NEFT/RTGS
+
+============================
+PRESUMPTIVE TAXATION (SECTION 194 / OLD SECTION 44AD)
+============================
+
+Eligible businesses (turnover ≤ Rs. 3 crore) under presumptive scheme:
+Must pay 100% advance tax in single installment by March 15.
+No requirement to pay in June/September/December installments.

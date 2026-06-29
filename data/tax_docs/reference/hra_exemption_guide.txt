@@ -1,0 +1,76 @@
+HRA EXEMPTION GUIDE — FY 2025-26 AND FY 2026-27
+Section 10(13A) of Income Tax Act, 1961 (old regime only)
+Under IT Act 2025: Same provision carried forward, old regime only
+
+============================
+WHO CAN CLAIM HRA
+============================
+
+Only SALARIED employees who:
+  1. Receive HRA as part of salary package from employer
+  2. Actually pay rent for residential accommodation
+  3. Have chosen OLD TAX REGIME
+  4. Do not own the house they live in at the place of employment
+  (If you own a house elsewhere but rent at place of work, HRA can still be claimed)
+
+Self-employed individuals: Cannot claim HRA; use Section 80GG (Section 134 new act) instead.
+New regime taxpayers: HRA is fully taxable — no exemption.
+
+============================
+CALCULATION: MINIMUM OF THREE
+============================
+
+HRA exempt = MINIMUM of the following three:
+
+(a) Actual HRA received from employer (annual)
+
+(b) Rent paid – 10% of (Basic + Dearness Allowance)
+    i.e., Actual annual rent paid MINUS 10% of annual basic salary
+
+(c) 50% of Basic Salary (if residing in Metro city)
+    OR 40% of Basic Salary (if residing in Non-Metro city)
+
+Metro cities: Delhi, Mumbai, Chennai, Kolkata (ONLY these four)
+All other cities including Bengaluru, Hyderabad, Pune, Ahmedabad = Non-metro (40%)
+
+============================
+EXAMPLE CALCULATION
+============================
+
+Assume: Bengaluru (non-metro), Basic salary Rs. 8,00,000/year, HRA received Rs. 3,00,000/year, Rent paid Rs. 2,40,000/year (Rs. 20,000/month)
+
+(a) Actual HRA = Rs. 3,00,000
+(b) Rent paid – 10% of basic = Rs. 2,40,000 – Rs. 80,000 = Rs. 1,60,000
+(c) 40% of basic (non-metro) = Rs. 3,20,000
+
+HRA exempt = Minimum of Rs. 3,00,000, Rs. 1,60,000, Rs. 3,20,000 = Rs. 1,60,000
+Taxable HRA = Rs. 3,00,000 – Rs. 1,60,000 = Rs. 1,40,000
+
+============================
+DOCUMENTATION REQUIRED
+============================
+
+Rent receipts: Monthly, from landlord, signed, stamp (if ≥ Rs. 5,000/month)
+Rent agreement: Annual rental agreement recommended
+PAN of landlord: MANDATORY if annual rent exceeds Rs. 1,00,000 (i.e., Rs. 8,334/month+)
+  If landlord doesn't have PAN, must take declaration to that effect
+
+============================
+COMMON MISTAKES TO AVOID
+============================
+
+1. Paying rent to spouse: NOT allowed — HRA from rent to spouse is disallowed.
+2. Paying rent to parents: Allowed, BUT parents must show rental income in their ITR.
+3. No rent receipt for cash payments: Maintain receipts even for cash; payments > Rs. 50,000/month must be via banking channel.
+4. PAN not taken for large rent: Non-compliance results in full HRA becoming taxable.
+5. Claiming HRA without actually paying rent: Tax evasion; can lead to notice and penalty.
+
+============================
+BOTH HRA AND HOME LOAN
+============================
+
+Can you claim both HRA and home loan deduction (Section 24b)?
+YES — if your own house (for which loan exists) is in a different city from where you work and pay rent.
+Example: House in Chennai (home loan interest claimed), working in Bengaluru (rent paid, HRA claimed) — BOTH valid.
+
+Cannot claim both if you own and live in the same house where you also claim HRA.
