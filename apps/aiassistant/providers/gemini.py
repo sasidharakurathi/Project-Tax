@@ -89,10 +89,20 @@ class GeminiProvider(AbstractProvider):
                 return self._call(selected, messages, tools, system_prompt)
             except Exception as exc:
                 err = str(exc).lower()
+                exc_type = type(exc).__name__.lower()
+                is_transient = (
+                    "connecterror" in exc_type
+                    or "connectionerror" in exc_type
+                    or "timeout" in exc_type
+                    or "10054" in err        # WinError: connection forcibly closed
+                    or "10060" in err        # WinError: connection timed out
+                    or "eof" in err
+                )
+
                 if "429" in err or "resource_exhausted" in err:
                     wait = _backoff(attempt)
                     logger.warning(
-                        "Gemini 429 on %s (attempt %d/%d), retrying in %.1fs",
+                        "Gemini rate-limit on %s (attempt %d/%d), retrying in %.1fs",
                         selected, attempt + 1, _MAX_RETRIES, wait,
                     )
                     time.sleep(wait)
@@ -102,8 +112,15 @@ class GeminiProvider(AbstractProvider):
                         is_degraded=True,
                         error="invalid_key",
                     )
+                elif is_transient:
+                    wait = _backoff(attempt)
+                    logger.warning(
+                        "Gemini transient network error on %s (attempt %d/%d), retrying in %.1fs: %s",
+                        selected, attempt + 1, _MAX_RETRIES, wait, exc,
+                    )
+                    time.sleep(wait)
                 else:
-                    logger.exception("Gemini API error on %s", selected)
+                    logger.exception("Gemini unexpected error on %s", selected)
                     if attempt < _MAX_RETRIES - 1:
                         time.sleep(_backoff(attempt))
                     else:
