@@ -1,0 +1,138 @@
+TDS ON SALARY — EMPLOYER AND EMPLOYEE GUIDE FY 2026-27
+Section 392(1) of Income Tax Act, 2025 (previously Section 192 of IT Act 1961)
+Applicable for salary paid from April 1, 2026 onwards
+
+============================
+OVERVIEW
+============================
+
+Employers must deduct TDS from salary at the time of payment when estimated annual salary exceeds
+the basic exemption limit:
+  New regime (default): Rs.4,00,000 (IT Act 2025 basic exemption)
+  Old regime: Rs.2,50,000 (or Rs.3,00,000 for 60-80 age, Rs.5,00,000 for 80+)
+
+If estimated salary after deductions falls below the taxable limit, NO TDS is required.
+
+Applies to: Companies, individuals, HUFs, trusts, partnership firms, co-operative societies
+            All employers regardless of size — if salary is paid, TDS obligation exists.
+
+============================
+STEP-BY-STEP TDS COMPUTATION (EMPLOYER'S PROCESS)
+============================
+
+Step 1: Estimate employee's gross salary for the year
+  = Basic + DA + HRA + Special allowance + Bonus + LTA + Other perquisites
+
+Step 2: Reduce exemptions under Section 10
+  HRA exemption: Minimum of (actual HRA, rent paid - 10% of basic, 50%/40% of basic)
+  Leave travel allowance: Exempt for 2 journeys in 4-year block (actual travel cost)
+  Uniform allowance, meal coupons: Exempt up to specified limits
+
+Step 3: Subtract Standard Deduction
+  Old regime: Rs.50,000
+  New regime: Rs.75,000
+
+Step 4: Add Income from Other Sources (if employee discloses)
+  E.g., house property income/loss, other income sources as declared by employee
+
+Step 5: Subtract Chapter VI-A Deductions (OLD REGIME ONLY)
+  80C/Section 123: Investment proofs (PF, LIC, PPF, ELSS, home loan principal)
+  80D/Section 126: Health insurance premium
+  80CCD(2)/Section 124(2): Employer NPS contribution (BOTH regimes)
+  Other sections: 80E, 80G, 80TTA as applicable
+
+Step 6: Compute tax on net taxable income using applicable slab rates
+
+Step 7: Deduct Section 87A rebate / Clause 156 rebate if eligible
+
+Step 8: Add surcharge + 4% cess
+
+Step 9: Divide net annual tax by remaining months in the year
+  = TDS per month for the rest of the financial year
+
+============================
+TAX REGIME CHOICE
+============================
+
+New regime is DEFAULT — employer deducts TDS under new regime if employee is silent.
+
+Employee who wants old regime: Must DECLARE in writing to employer
+  - Declaration can be changed ONCE during the financial year
+  - At ITR filing, employee can switch to whichever regime is better (salaried only)
+
+Employer cannot compel employee to choose any specific regime.
+If employee changes regime mid-year, employer recalculates remaining TDS for the year.
+
+============================
+FORM 130 (NEW FORM 16)
+============================
+
+Form 130 replaces the old Form 16 from FY 2026-27 onwards.
+Issued by employer to employee annually.
+Deadline: Employer must issue Form 130 by June 15 of the following year.
+  (Form 130 for Tax Year 2026-27 → due by June 15, 2027)
+
+Form 130 contains:
+  Part A: Employer details, PAN, TAN, employee PAN, quarterly TDS summary
+  Part B: Salary breakup — gross salary, exemptions, deductions, net taxable income, tax computation
+
+Generated from: Form 130 is auto-generated on TRACES portal based on quarterly TDS returns (Form 138)
+Employee should download Form 130 from TRACES or employer provides it.
+
+Under old act: FY 2025-26 salary (paid April 2025 to March 2026) → Form 16 issued by June 15, 2026.
+Under new act: FY 2026-27 salary (paid April 2026 to March 2027) → Form 130 issued by June 15, 2027.
+
+============================
+TDS DEPOSIT DEADLINES
+============================
+
+Month of TDS deduction → Deposit deadline:
+  April through February: By 7th of the following month
+  March: By April 30 (extended because of year-end reconciliation)
+
+Consequence of late deposit: Interest at 1.5% per month from date of deduction to date of deposit.
+
+============================
+MULTIPLE EMPLOYERS (FORM 12B)
+============================
+
+Employee joining a new employer mid-year:
+  Must submit Form 12B to the new employer
+  Form 12B declares: Previous employer income, TDS deducted so far, deductions claimed
+  New employer includes this in computation to avoid shortfall/over-deduction for the year
+
+If employee does NOT submit Form 12B: Each employer deducts TDS independently (may lead to shortfall)
+  Employee must ensure correct total tax is paid via advance tax.
+
+============================
+PROFESSIONAL TAX
+============================
+
+Professional tax deducted by employer (state levy) is deductible from salary under both regimes.
+Typically Rs.2,400-2,500/year depending on state. Included in Section 16 deductions.
+
+============================
+PERQUISITES
+============================
+
+Taxable perquisites (car, rent-free accommodation, ESOP, loans at subsidized interest) are added
+to gross salary and TDS deducted accordingly.
+Employer must value perquisites as per Rule 3 of Income Tax Rules (now Rule 3 of IT Rules 2026).
+ESOP (Employee Stock Option): TDS deducted in the year of exercise, not grant.
+
+============================
+EMPLOYER NPS CONTRIBUTION — TDS TREATMENT
+============================
+
+Employer NPS contribution up to 14% of Basic+DA: NOT added to salary, NOT taxed (excluded perquisite)
+Beyond 14%: Excess is a taxable perquisite added to salary.
+Employer must correctly compute and exclude the eligible portion when computing TDS.
+
+============================
+QUARTERLY TDS RETURN (FORM 138)
+============================
+
+Under IT Act 2025: Form 138 replaces old forms 24Q (salary) and 26Q (non-salary)
+Filed quarterly: July 15, October 15, January 15, May 31 (Q4 extended)
+Contains details of all employees, salary paid, TDS deducted, PAN of employees
+Late filing: Rs.200/day penalty, minimum equal to TDS amount

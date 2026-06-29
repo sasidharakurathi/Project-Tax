@@ -1,0 +1,139 @@
+CAPITAL GAINS TAX — COMPLETE GUIDE FY 2025-26 AND FY 2026-27
+Effective from Budget 2024 (July 23, 2024) — no changes in Budget 2025 or Budget 2026
+
+============================
+QUICK REFERENCE: RATES TABLE
+============================
+
+Asset Class              | Holding Period (Long-Term) | STCG Rate       | LTCG Rate
+Listed equity shares     | > 12 months                | 20%             | 12.5% (above Rs.1.25L/yr)
+Equity mutual funds      | > 12 months                | 20%             | 12.5% (above Rs.1.25L/yr)
+Hybrid equity-oriented MF| > 12 months                | 20%             | 12.5% (above Rs.1.25L/yr)
+Immovable property       | > 24 months                | Slab rate       | 12.5% without indexation*
+Gold / bullion / jewellery| > 24 months               | Slab rate       | 12.5% without indexation
+Unlisted equity shares   | > 24 months                | Slab rate       | 12.5% without indexation
+Debt mutual funds**      | No long-term classification | Slab rate       | Slab rate (always)
+NCDs / bonds             | > 12 months                | Slab rate       | 12.5% without indexation
+
+*SPECIAL RULE for property acquired BEFORE July 23, 2024: Taxpayer can CHOOSE between
+  (a) 12.5% without indexation, OR
+  (b) 20% with indexation
+Whichever is lower applies. Post July 23, 2024 acquisitions: only 12.5% without indexation.
+
+**Debt mutual funds acquired on or after April 1, 2023: always treated as short-term and taxed at slab rate regardless of holding period.
+
+All rates are before surcharge + 4% Health and Education Cess.
+
+============================
+BUDGET 2024 KEY CHANGES (effective July 23, 2024)
+============================
+
+1. STCG on listed equity and equity MF: increased from 15% to 20%
+2. LTCG on listed equity and equity MF: increased from 10% to 12.5%
+3. LTCG exemption limit: increased from Rs.1,00,000 to Rs.1,25,000 per financial year
+4. LTCG uniform rate of 12.5% across most asset classes (property, gold, unlisted shares)
+5. Indexation removed for most assets (property has the option for pre-Jul 23, 2024 acquisitions)
+6. Holding period for land and building reduced from 36 months to 24 months (long-term)
+
+============================
+SECTION 87A REBATE — IMPORTANT RESTRICTION
+============================
+
+From FY 2025-26 (AY 2026-27) onwards:
+Section 87A rebate is NOT available on income taxed at special rates.
+
+This means:
+- STCG under Section 111A (listed equity, 20%): Section 87A rebate NOT applicable
+- LTCG under Section 112A (equity, 12.5%): Section 87A rebate NOT applicable
+- LTCG under Section 112 (property, gold, 12.5%): Section 87A rebate NOT applicable
+
+Practical impact: Even if your total income including capital gains is below Rs.12 lakh (new regime)
+or Rs.5 lakh (old regime), you cannot use the 87A rebate to offset the capital gains tax portion.
+
+Example:
+  Salary: Rs. 8,00,000 → Zero tax (covered by 87A under new regime)
+  STCG on equity: Rs. 2,00,000 → Tax = Rs.2,00,000 × 20% = Rs.40,000
+  You CANNOT use the 87A rebate to reduce the Rs.40,000 tax on STCG.
+  Total tax = Rs.40,000 + 4% cess = Rs.41,600
+
+============================
+LTCG EXEMPTION (LISTED EQUITY AND EQUITY MF ONLY)
+============================
+
+Annual exemption: Rs.1,25,000 per financial year (per PAN)
+Applicable to: Listed equity shares, equity-oriented mutual funds, units of business trust
+NOT applicable to: Property, gold, unlisted shares, debt funds
+
+Example:
+  LTCG on equity MF in FY 2025-26: Rs.2,50,000
+  Taxable LTCG: Rs.2,50,000 - Rs.1,25,000 = Rs.1,25,000
+  Tax: Rs.1,25,000 × 12.5% = Rs.15,625 + 4% cess = Rs.16,250
+
+============================
+EXEMPTION SECTIONS (LTCG REINVESTMENT)
+============================
+
+Section 54 — Sale of Residential Property
+  Who: Individual or HUF
+  Exemption: LTCG from sale of residential property if reinvested in another residential house
+  Timeline: Purchase 1 year BEFORE or 2 years AFTER sale; Construction within 3 years
+  Limit: Maximum LTCG exemption up to Rs.10 crore per reinvestment
+  Note: Only 1 house (Section 54 allows 2 houses if LTCG ≤ Rs.2 crore, once in a lifetime)
+
+Section 54EC — Reinvestment in Specified Bonds
+  Who: Any taxpayer
+  Exemption: LTCG from any long-term capital asset reinvested in NHAI, REC, PFC, or IRFC bonds
+  Timeline: Within 6 months of sale date
+  Limit: Maximum Rs.50 lakh per financial year (Rs.50L per bond type, not combined)
+  Lock-in: 5 years — premature withdrawal or pledge makes gains taxable
+
+Section 54F — Sale of Any Asset Except Residential Property
+  Who: Individual or HUF
+  Exemption: LTCG from non-residential asset if net sale proceeds reinvested in residential house
+  Timeline: Purchase 1 year before or 2 years after; Construction within 3 years
+  Limit: Rs.10 crore on reinvestment; proportionate if partial reinvestment
+  Condition: Must not own more than 1 residential house other than the new one
+
+Section 54B — Agricultural Land
+  Exemption: LTCG from transfer of agricultural land if reinvested in new agricultural land
+  Timeline: Within 2 years of transfer
+
+============================
+COMPUTING CAPITAL GAINS
+============================
+
+LTCG = Sale consideration - Cost of acquisition - Cost of improvement - Transfer expenses
+STCG = Sale consideration - Cost of acquisition - Cost of improvement - Transfer expenses
+
+For indexed assets (property, gold pre-July 23, 2024 option at 20%):
+Indexed cost = Cost of acquisition × (CII of year of sale) / (CII of year of acquisition)
+CII FY 2024-25 = 363, CII FY 2023-24 = 348, CII FY 2022-23 = 331
+
+Inherited assets: Cost = original cost to original owner; Holding period counts from original owner's date.
+Gifted assets: Same rule as inherited.
+
+============================
+ITR SCHEDULE FOR CAPITAL GAINS
+============================
+
+Report in Schedule CG of your ITR.
+Use ITR-2 if you have capital gains (ITR-1 allows only LTCG up to Rs.1.25L from equity under Section 112A).
+Broker-provided capital gains statement (P&L) should be attached.
+AIS will pre-fill most listed equity gains — verify against your own records.
+
+============================
+NRI CAPITAL GAINS
+============================
+
+Same rates as residents. However:
+- Buyer of property must deduct TDS: 20% on LTCG, 30% on STCG (no threshold)
+- NRI can apply for lower/nil TDS certificate from income tax department
+- DTAA may provide relief for NRIs from specific countries
+
+============================
+ADVANCE TAX AND CAPITAL GAINS
+============================
+
+Capital gains arising after the due date of the previous installment can be paid in the next installment.
+Example: STCG realised in October 2026 → Include from 3rd installment (December 15) onwards.
+If capital gains arise after December 15: Pay full tax by March 15 without Section 425 interest.

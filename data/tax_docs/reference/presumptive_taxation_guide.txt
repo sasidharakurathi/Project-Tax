@@ -1,0 +1,123 @@
+PRESUMPTIVE TAXATION — SECTIONS 44AD, 44ADA, 44AE
+IT Act 2025 equivalent: Section 194 (44AD), Section 195 (44ADA), Section 196 (44AE)
+Applicable for FY 2025-26 (AY 2026-27) and FY 2026-27 (Tax Year 2026-27)
+
+============================
+WHAT IS PRESUMPTIVE TAXATION
+============================
+
+A simplified scheme where a fixed percentage of turnover/receipts is deemed as income.
+  - No need to maintain detailed books of accounts
+  - No need for tax audit (if within limits)
+  - Taxes paid on "deemed" income regardless of actual profit
+
+============================
+SECTION 44AD — SMALL BUSINESSES
+============================
+
+Eligible taxpayers: Individual, HUF, Partnership firm (NOT LLP, NOT company)
+Business type: Any business EXCEPT:
+  - Professions listed under Section 44AA (44ADA covers those)
+  - Commission or brokerage income
+  - Agency business
+
+Turnover limits:
+  Standard limit: Total turnover ≤ Rs.2 crore in the financial year
+  Enhanced limit: Total turnover ≤ Rs.3 crore IF at least 95% of receipts are through digital channels
+                  (cheque, NEFT, RTGS, UPI, card — anything except cash)
+
+Deemed income (taxable profit):
+  8% of total turnover: For cash receipts
+  6% of total turnover: For digital receipts (95%+ digital)
+  Can VOLUNTARILY declare HIGHER profit — allowed
+
+Tax rate: Normal slab rates apply on the deemed income.
+
+If opted out: Cannot re-enter the scheme for 5 years.
+
+============================
+SECTION 44ADA — PROFESSIONALS
+============================
+
+Eligible taxpayers: Individual, Partnership firm (NOT HUF, NOT LLP)
+Professions covered: Doctor, lawyer, engineer, architect, accountant (CA/CMA/CS), interior designer,
+                     film artist, authorized representative, technical consultant, information technology
+                     (as specified under Section 44AA of IT Act 1961 / Section 44AA equivalent)
+
+Gross receipts limits:
+  Standard limit: Gross receipts ≤ Rs.50 lakh in the financial year
+  Enhanced limit: Gross receipts ≤ Rs.75 lakh IF at least 95% receipts are through digital channels
+
+Deemed income: 50% of gross receipts is taxable income
+  Can declare HIGHER — allowed
+
+Tax rate: Normal slab rates on 50% of receipts.
+
+============================
+SECTION 44AE — GOODS TRANSPORT
+============================
+
+Eligible: Any individual, HUF, firm, company owning ≤ 10 goods carriages at any time during the year
+
+Deemed income:
+  Heavy goods vehicle (more than 12 MT gross vehicle weight): Rs.1,000 per ton of gross vehicle weight, per month
+  Other goods vehicle (12 MT or below): Rs.7,500 per vehicle per month (or actual profit if higher)
+
+============================
+ADVANCE TAX UNDER PRESUMPTIVE TAXATION
+============================
+
+IMPORTANT difference from regular taxpayers:
+  Regular taxpayers: 4 installments (June 15, Sep 15, Dec 15, Mar 15)
+  Presumptive taxpayers (44AD and 44ADA): PAY 100% of advance tax by March 15 ONLY
+  → No requirement to pay advance tax in June, September, or December
+
+If you miss paying by March 15: Interest under Section 234C (Section 425, IT Act 2025) applies
+  at 1% per month for delay.
+
+============================
+BOOKS OF ACCOUNTS — REQUIREMENT
+============================
+
+Under 44AD: No obligation to maintain books of accounts
+Under 44ADA: No obligation to maintain books of accounts
+Under 44AE: No obligation to maintain books of accounts
+
+However: If you voluntarily declare LOWER income than the presumptive rate,
+  you must maintain regular books and get a tax audit (Section 44AB / Section 149 IT Act 2025)
+  if turnover/receipts exceed prescribed limits.
+
+============================
+DEDUCTIONS UNDER PRESUMPTIVE SCHEME
+============================
+
+Deemed income is NET of all deductions — you CANNOT claim SEPARATELY:
+  - Depreciation (Section 32)
+  - Any business expenditure
+
+What you CAN claim on top of deemed income:
+  - Chapter VI-A deductions (80C, 80D, 80CCD etc.) — these apply on taxable income
+  - Section 87A rebate — if total income is within eligible limit
+
+============================
+ITR FOR PRESUMPTIVE TAXPAYERS
+============================
+
+Use ITR-4 (SUGAM) for Section 44AD and 44ADA (if total income ≤ Rs.50 lakh and no other complexity)
+If turnover > Rs.2/3 crore and opted out: Use ITR-3 with full audit
+
+ITR-4 cannot be used if:
+  - Capital gains income
+  - More than one house property
+  - Foreign assets or foreign income
+  - Total income above Rs.50 lakh
+  - Agricultural income above Rs.5,000
+
+============================
+SECTION 44AD FIVE-YEAR LOCK-OUT
+============================
+
+If you opt into 44AD for a year and later ELECT OUT (i.e., declare income lower than 8%/6%):
+  - You CANNOT re-enter 44AD for the next 5 years
+  - During those 5 years, you must maintain books of accounts
+  - During those 5 years, tax audit mandatory if turnover exceeds Rs.1 crore

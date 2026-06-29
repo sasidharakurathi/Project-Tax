@@ -1,0 +1,100 @@
+NPS (NATIONAL PENSION SYSTEM) TAX BENEFITS — FY 2025-26 AND FY 2026-27
+Old Act: Section 80CCD | New IT Act 2025: Section 124
+
+============================
+OVERVIEW
+============================
+
+NPS contributions offer tax deductions under three sub-sections:
+  80CCD(1) / Section 124(1)  — Employee's own contribution (part of 80C basket)
+  80CCD(1B) / Section 124(1B)— Employee's extra contribution over 80C limit
+  80CCD(2) / Section 124(2)  — Employer's contribution (AVAILABLE IN BOTH REGIMES)
+
+============================
+OLD REGIME — ALL THREE AVAILABLE
+============================
+
+80CCD(1) — Own contribution:
+  Limit: Lower of actual contribution OR 10% of Salary (Basic + DA) for employees
+         OR 20% of Gross Total Income for self-employed
+  This falls WITHIN the Rs.1,50,000 ceiling of Section 80C
+  i.e., 80C + 80CCD(1) combined cannot exceed Rs.1,50,000
+
+80CCD(1B) — Extra own contribution (Section 123 equivalent, old Section 80CCE):
+  Limit: Rs.50,000 ADDITIONAL over and above the Rs.1,50,000 ceiling
+  This is EXCLUSIVE of Section 80C — you can claim BOTH
+  Combined maximum old-regime NPS own-contribution benefit: Rs.1,50,000 + Rs.50,000 = Rs.2,00,000
+
+80CCD(2) — Employer contribution:
+  Limit: Up to 14% of Salary (Basic + DA) for government employees
+         Up to 14% of Salary (Basic + DA) for private sector employees (increased from 10%, effective April 1, 2025)
+  NOT subject to the Rs.1,50,000 ceiling; separate deduction
+  Over the 14% limit: excess is treated as perquisite and taxed in the employee's hands
+
+============================
+NEW REGIME — ONLY EMPLOYER CONTRIBUTION AVAILABLE
+============================
+
+Under the new tax regime (default from FY 2025-26):
+  80CCD(1): NOT AVAILABLE
+  80CCD(1B): NOT AVAILABLE
+  80CCD(2): AVAILABLE — employer NPS contribution up to 14% of Basic + DA
+
+This is the single most important NPS advantage under the new regime.
+Example: Basic salary Rs.6,00,000/year → Employer NPS 14% = Rs.84,000 tax-free deduction
+Under 30% slab: Tax saving = Rs.84,000 × 30% + cess = ~Rs.26,000/year
+
+============================
+SECTION 124 — NEW ACT (IT ACT 2025) MAPPING
+============================
+
+IT Act 1961         | IT Act 2025 (effective April 1, 2026)
+Section 80CCD(1)    | Section 124(1) — own contribution
+Section 80CCD(1B)   | Section 124(1B) — extra Rs.50,000 own contribution
+Section 80CCD(2)    | Section 124(2) — employer contribution (both regimes)
+
+Substantive rules UNCHANGED — only section numbers differ.
+
+============================
+NPS WITHDRAWAL RULES AND TAX
+============================
+
+On Maturity (at age 60):
+  40% of corpus: EXEMPT from tax (must be used to buy annuity)
+  20% of corpus: Tax-free lump sum withdrawal
+  40% must be used to buy annuity (annuity income taxed at slab rate when received)
+
+Premature Exit (before 60):
+  Only 20% can be withdrawn lump sum — taxable
+  Remaining 80% must purchase annuity (annuity income taxed at slab rate)
+
+Death of subscriber:
+  Entire corpus paid to nominee — EXEMPT from tax
+
+Partial Withdrawal (from Tier-I, after 3 years):
+  Up to 25% of own contributions: Tax-free
+  Permissible for specific reasons (education, marriage, medical emergency, home purchase)
+
+============================
+NPS TIER-II ACCOUNT
+============================
+
+No tax deduction available on contributions (unlike Tier-I)
+Exception: Government employees can claim 80CCD(1) deduction on Tier-II contributions with 3-year lock-in
+Withdrawals from Tier-II: Taxed as STCG or LTCG depending on holding period (24 months)
+
+============================
+POINTS TO NOTE
+============================
+
+1. The 14% employer NPS limit applies to PRIVATE SECTOR from April 1, 2025 onwards.
+   Before this, private sector was capped at 10%.
+
+2. If employer NPS contribution + employer PF contribution exceeds Rs.7,50,000/year in total,
+   the excess is treated as a taxable perquisite in the employee's hands.
+
+3. NPS contributions count in the financial year in which they are made, not the year of salary.
+
+4. Self-employed individuals choosing old regime: deduct up to 20% of gross total income under 80CCD(1).
+
+5. Atal Pension Yojana (APY): Contributions eligible under 80CCD(1) only for old regime taxpayers.

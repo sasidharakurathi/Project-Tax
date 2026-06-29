@@ -1,0 +1,172 @@
+VIRTUAL DIGITAL ASSET (VDA) AND CRYPTOCURRENCY TAX GUIDE
+FY 2025-26 AND FY 2026-27
+IT Act 1961: Section 115BBH, 194S | IT Act 2025: Equivalent sections (renumbered)
+
+============================
+WHAT IS A VDA
+============================
+
+"Virtual Digital Asset" (VDA) defined under Section 2(47A) of IT Act 1961:
+  Any information, code, number or token generated through cryptographic means (or otherwise)
+  that provides a digital representation of value.
+
+Included:
+  - Cryptocurrencies: Bitcoin (BTC), Ethereum (ETH), Solana (SOL), etc.
+  - Stablecoins (USDT, USDC, etc.)
+  - NFTs (Non-Fungible Tokens)
+  - DeFi tokens, meme coins, exchange tokens
+  - Any token issued on blockchain
+
+IT Act 2025 change from April 1, 2026: Sub-clause (d) explicitly adds "crypto-asset" to the VDA
+definition, closing any interpretational gap.
+
+NOT included: Indian Rupee, any other fiat currency, any foreign currency.
+
+============================
+TAX RATE — 30% FLAT
+============================
+
+ALL gains from VDA transfer: Taxed at 30% flat rate (Section 115BBH)
+  + Applicable surcharge (based on total income)
+  + 4% Health & Education Cess
+  Minimum effective rate: 31.2% (30% + 4% cess, no surcharge)
+
+NO distinction between short-term and long-term holding for VDAs.
+NO beneficial rate, NO indexation benefit.
+
+This 30% rate applies regardless of:
+  - How long you held the VDA
+  - Whether you are in old or new tax regime
+  - Your total income level
+
+============================
+WHAT IS TAXABLE
+============================
+
+Taxable transfer events:
+  1. Sale of VDA for INR (Indian Rupee)
+  2. Swap/exchange of one VDA for another (e.g., ETH for BTC — both treated as transfers)
+  3. Using VDA as payment for goods or services
+  4. Gifting VDA to non-relatives (gift tax applies to recipient)
+
+NOT taxable as capital gain:
+  Wallet-to-wallet transfers (own wallets): Not a transfer, no taxable event
+
+============================
+DEDUCTIONS — STRICTLY LIMITED
+============================
+
+Only COST OF ACQUISITION is deductible from sale consideration.
+
+You CANNOT deduct:
+  - Electricity costs (for mining)
+  - Exchange/trading fees
+  - Gas fees / network fees
+  - Transfer charges
+  - Subscription charges for crypto platforms
+  - Any other expenditure related to VDA
+
+Cost of acquisition for:
+  Purchased VDA: Actual purchase price in INR (or INR equivalent at date of purchase)
+  Mined/staked rewards: ZERO (income taxed at slab rate on receipt; zero cost basis for future sale)
+  Airdrop received: Fair Market Value (FMV) at receipt date (this becomes cost basis for future sale)
+
+============================
+LOSS RULES — NO SET-OFF, NO CARRY FORWARD
+============================
+
+VDA losses CANNOT be set off against:
+  - Profits from other VDAs
+  - Any other income (salary, business, capital gains)
+  - Any future year income (no carry forward)
+
+Examples:
+  Bitcoin gain Rs.1,00,000 + Ethereum loss Rs.50,000 → Tax on full Rs.1,00,000 gain
+  You cannot net the Bitcoin gain against Ethereum loss.
+
+The no-carry-forward rule means VDA losses are permanently lost for tax purposes.
+
+============================
+INCOME FROM MINING, STAKING, AIRDROPS
+============================
+
+Mining rewards:
+  Receipt: Taxed at SLAB RATE based on Fair Market Value on date of receipt
+  Later sale: Gain = Sale price minus ZERO (since cost basis = zero, it was already taxed at receipt)
+  Tax on sale: 30% on entire sale proceeds
+
+Staking rewards: Same as mining — taxed at slab rate on receipt, cost basis = zero
+
+Airdrops:
+  Receipt from promotions: Taxed at slab rate on FMV on date of receipt
+  If gift from non-relative > Rs.50,000: Taxed at slab rate as "Income from Other Sources"
+  Later sale: 30% on gain over FMV at receipt
+
+Gifts of VDA:
+  Recipient receives gift from relative: EXEMPT
+  Recipient receives gift from non-relative worth > Rs.50,000: Taxed at slab rate on entire FMV
+  Gifter: If gift to non-relative, it is a "transfer" — 30% tax on gifter on notional gain
+
+============================
+TDS — 1% ON VDA TRANSACTIONS
+============================
+
+Section 194S (IT Act 1961) — TDS on payment for VDA transfer:
+  Rate: 1% of sale consideration
+  Deducted by: Buyer of VDA (not the seller)
+  For Indian crypto exchanges: TDS deducted automatically by the exchange
+
+Thresholds (No TDS below these):
+  For specified persons (turnover > Rs.1 crore for business, > Rs.50 lakh for professions, or companies):
+    TDS threshold: Rs.50,000 per financial year aggregate from a single person
+  For others (individuals below the above thresholds):
+    TDS threshold: Rs.10,000 per financial year aggregate from a single person
+
+TDS credit: Can be claimed against total tax liability. Check Form 26AS / AIS for TDS already deducted.
+
+P2P transactions: If buying VDA directly from another individual (not through exchange):
+  Buyer must deduct 1% TDS and deposit to government — this is YOUR obligation as buyer.
+
+============================
+IT ACT 2025 — NEW PROVISIONS FROM APRIL 2026
+============================
+
+Section 509 — Mandatory transaction statements:
+  Crypto exchanges and platforms must submit "crypto-asset transaction statements" to income tax authorities
+  This creates an audit trail — income tax dept will have your complete transaction history
+  Penalties for non-furnishing: Rs.200/day per day of default
+
+Section 446 — Penalty for incorrect reporting:
+  Rs.50,000 penalty for furnishing inaccurate crypto transaction information
+
+VDA definition expanded: "crypto-asset" explicitly added (sub-clause d to Section 2(47A))
+  This covers assets that may not be generated by "cryptographic means" — wider net
+
+============================
+ITR REPORTING
+============================
+
+Report in: Schedule VDA of the applicable ITR form
+Use ITR-2: If no business income (most salaried investors)
+Use ITR-3: If crypto trading is a business activity (frequent trader)
+
+What to report:
+  Each transaction individually (date of acquisition, date of sale, cost, sale value, gain)
+  Mining/staking income: In Schedule OS (Other Sources)
+  Airdrop income: In Schedule OS
+
+Broker/exchange statement: Download your transaction history from the exchange for the full year.
+AIS may pre-fill some VDA gains — verify against your own records.
+
+============================
+ADVANCE TAX ON VDA GAINS
+============================
+
+VDA gains are part of your total income for advance tax calculation.
+If VDA gains + other income results in tax liability > Rs.10,000, advance tax applies.
+
+VDA gains arising after an installment deadline can be paid in the subsequent installment
+without interest under Section 234C (Section 425, IT Act 2025).
+
+Example: Large Bitcoin sale in December 2026 → Include in 3rd installment (Dec 15) onwards;
+remaining tax by March 15, 2027.

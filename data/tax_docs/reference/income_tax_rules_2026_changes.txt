@@ -1,0 +1,148 @@
+INCOME TAX RULES 2026 — KEY CHANGES FROM IT RULES 1962
+CBDT Notification No. 22/2026 dated March 20, 2026
+Effective: April 1, 2026 (Tax Year 2026-27 onwards)
+
+============================
+OVERVIEW
+============================
+
+The Income-tax Rules, 2026 replace the Income-tax Rules, 1962 from April 1, 2026.
+They accompany the Income Tax Act, 2025 (which replaced the IT Act 1961).
+Contains 333 Rules, 3 Appendices, 190 Forms.
+
+============================
+HRA METRO CITY EXPANSION (MAJOR CHANGE)
+============================
+
+50% HRA exemption city list EXPANDED from 4 to 8 cities:
+
+FY 2025-26 (under old IT Rules 1962):
+  4 metro cities at 50%: Mumbai, Delhi, Chennai, Kolkata
+  All others including Bengaluru, Hyderabad, Pune, Ahmedabad: 40%
+
+FY 2026-27 onwards (under IT Rules 2026, from April 1, 2026):
+  8 metro cities at 50%: Mumbai, Delhi, Chennai, Kolkata + Bengaluru, Hyderabad, Pune, Ahmedabad
+  All other cities: still 40%
+
+Impact: Employees in Bengaluru, Hyderabad, Pune, and Ahmedabad move from 40% to 50% calculation.
+
+Additional HRA change: Mandatory disclosure of landlord-tenant relationship
+  If paying rent to a family member (parents, spouse), must disclose relationship in ITR.
+  Paying rent to parents: Allowed for HRA exemption, but parents must declare as rental income.
+  Paying rent to spouse: STILL NOT ALLOWED for HRA exemption (as before).
+
+============================
+ALLOWANCE EXEMPTION LIMITS INCREASED
+============================
+
+The following perquisite/allowance limits were last revised decades ago.
+IT Rules 2026 significantly increased them:
+
+Allowance                           | Old Limit (Rules 1962) | New Limit (Rules 2026)
+Children's education allowance      | Rs.100/month/child     | Rs.3,000/month/child
+                                    | (Max 2 children)       | (Max 2 children)
+Hostel expenditure allowance        | Rs.300/month/child     | Rs.9,000/month/child
+                                    | (Max 2 children)       | (Max 2 children)
+Meal vouchers/coupons               | Rs.50/meal             | Rs.200/meal
+Non-cash gifts from employer        | Rs.5,000/year          | Rs.15,000/year
+Transport allowance (disabled emp.) | Rs.3,200/month         | Rs.9,600/month
+
+Impact: These allowances are exempt from tax up to the new limits.
+Above the new limits: Taxable as perquisite.
+
+============================
+PAN QUOTING REQUIREMENTS (RELAXED)
+============================
+
+Threshold for mandatorily quoting PAN has been revised upward:
+
+Transaction                         | Old Threshold | New Threshold
+Vehicle purchase                    | All           | Rs.5 lakh+
+Property purchase/sale              | Rs.10 lakh+   | Rs.20 lakh+
+Hotel/restaurant bills              | Rs.50,000+    | Rs.1 lakh+
+Cash deposits in bank account       | Rs.50,000/txn | Rs.10 lakh aggregate/year
+
+These relaxations reduce compliance burden for routine transactions.
+
+============================
+FORM NUMBER CHANGES
+============================
+
+Old Form   | New Form | Purpose
+Form 16    | Form 130 | Annual TDS certificate for salaried employees
+Form 16A   | Form 131 | TDS certificate for non-salary payments (bank interest etc.)
+Form 15G   | Form 121 | Declaration for nil TDS (resident individuals below 60)
+Form 15H   | Form 121 | Declaration for nil TDS (senior citizens 60+)
+           |           | (15G and 15H merged into single Form 121 with age checkboxes)
+Form 26AS  | Form 168 | Annual Tax Credit Statement (officially)
+           |           | (In practice, AIS/Annual Information Statement is the primary tool)
+Form 26Q   | Part of Form 138 | Quarterly TDS return for non-salary
+Form 24Q   | Part of Form 138 | Quarterly TDS return for salary
+Form 3CD   | Form 26  | Tax Audit Report
+Form 10BA  | Form 94  | Declaration for HRA where landlord PAN not provided
+Form 10E   | Form 99  | Form for claiming relief under Section 89 (salary arrears)
+Form 10IE  | Form 10-IF | Option to select new/old tax regime
+
+Note: For FY 2025-26 (AY 2026-27) — old form numbers still apply (governed by IT Rules 1962).
+For FY 2026-27 (Tax Year 2026-27) onwards — new form numbers under IT Rules 2026.
+
+============================
+DIGITAL BOOKS OF ACCOUNTS — MANDATORY
+============================
+
+Professionals required to maintain accounts under Section 44AA / equivalent:
+  Must now maintain accounts in DIGITAL FORMAT (electronic books)
+  Physical manual books no longer sufficient for compliance
+  Applies to: Doctors, lawyers, engineers, architects, chartered accountants, etc.
+
+Businesses above turnover threshold: Also required to maintain digital books.
+Digital format includes: Accounting software, spreadsheets with audit trail, cloud-based accounting.
+
+============================
+CBDC (E-RUPEE) — RECOGNIZED PAYMENT MODE
+============================
+
+Central Bank Digital Currency (CBDC / Digital Rupee) issued by RBI is now explicitly recognized
+as a valid mode of payment for tax purposes, equivalent to banking modes.
+Transactions via e-Rupee wallet count as "digital" for 44AD/44ADA 95% digital receipt test.
+
+============================
+PROPERTY SFT (STATEMENT OF FINANCIAL TRANSACTION) LIMIT
+============================
+
+Old limit: Property transactions of Rs.30 lakh+ reported to IT department
+New limit: Property transactions of Rs.45 lakh+ reported to IT department
+  Lower-value property deals are now excluded from automatic reporting.
+  Builders, registrars still must report; just threshold raised.
+
+============================
+SECURITIES TRANSACTIONS — CHANGES
+============================
+
+Dematerialized holdings: Mandatory for shares above specified thresholds.
+Aadhaar-PAN linking: Mandatory for all new ITR filers.
+Annual Information Statement (AIS): Expanded to capture all securities transactions.
+
+============================
+VDA / CRYPTO TRANSACTION STATEMENTS
+============================
+
+Crypto exchanges and platforms must file transaction statements under Section 509 of IT Act 2025.
+Income tax department will have complete records of all VDA trades.
+This enhances enforcement — traders cannot hide VDA gains.
+See vda_crypto_tax_guide.txt for complete VDA taxation details.
+
+============================
+APPLICABILITY SUMMARY
+============================
+
+For FY 2025-26 (AY 2026-27) — filing ITR in 2026:
+  IT Act 1961 + IT Rules 1962 apply
+  Old HRA city list (4 metros)
+  Old form numbers (Form 16, 15G, 26AS etc.)
+
+For FY 2026-27 (Tax Year 2026-27) — filing ITR in 2027:
+  IT Act 2025 + IT Rules 2026 apply
+  New HRA city list (8 metros)
+  New form numbers (Form 130, 121, 168 etc.)
+  Increased allowance limits

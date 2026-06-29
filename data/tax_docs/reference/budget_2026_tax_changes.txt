@@ -1,0 +1,112 @@
+UNION BUDGET 2026-27 — INCOME TAX CHANGES SUMMARY
+Finance Act 2026 — Assented March 30, 2026 — Effective April 1, 2026
+Presented by Finance Minister Nirmala Sitharaman on February 1, 2026
+
+============================
+HEADLINE: TAX SLABS UNCHANGED
+============================
+
+The Union Budget 2026-27 made NO CHANGES to income tax slabs or rates.
+Both old regime and new regime slabs remain identical to FY 2025-26.
+See tax_slabs_fy2026_27.txt for complete slab tables.
+
+============================
+KEY INCOME TAX CHANGES IN BUDGET 2026
+============================
+
+1. NEW INCOME TAX ACT 2025 GOES LIVE
+   The Income Tax Act, 2025 (replacing the 1961 Act) comes into force from April 1, 2026.
+   Applies for Tax Year 2026-27 onwards.
+   Key structural changes: New section numbers, "Tax Year" replaces AY/PY, simplified language.
+
+2. REVISED RETURN DEADLINE EXTENDED
+   Old: Revised/belated return must be filed by December 31 of AY
+   New: Extended to March 31 of the following year (i.e., March 31, 2027 for Tax Year 2026-27)
+   This gives taxpayers 3 extra months to correct ITRs or file belatedly.
+
+3. NPS EMPLOYER CONTRIBUTION — 14% FOR PRIVATE SECTOR
+   Section 80CCD(2) / Section 124(2): Employer NPS contribution deduction raised to 14% for
+   private sector employees (was 10%).
+   Now equal to government employees (14% of Basic + DA).
+   Available under BOTH old and new regimes.
+   Effective: April 1, 2025 (Budget 2025 measure, continued in Budget 2026).
+
+4. MAT (MINIMUM ALTERNATE TAX) RATE REDUCED
+   Old MAT rate: 15% of book profits
+   New MAT rate: 14% of book profits
+   Applicable to companies. Reduces tax burden on companies with low taxable income.
+   Relevant for corporates, not individual taxpayers.
+
+5. ULIPs TREATED AS CAPITAL ASSETS
+   Unit Linked Insurance Plans (ULIPs) where premium exceeds Rs.2.5 lakh: proceeds treated as
+   capital assets and taxed accordingly (not as exempt insurance proceeds).
+   This was a Budget 2021 change; Budget 2026 clarified the framework further.
+
+6. NRI TAXATION ON VIRTUAL DIGITAL ASSETS
+   TDS on VDA (crypto, NFT) payments to NRIs: Clarification on applicable rates.
+   VDA gains: 30% tax irrespective of holding period (no LTCG/STCG distinction for VDA).
+
+7. FACELESS ASSESSMENT — EXPANSION
+   Assessment, penalty, and appeals now fully faceless (no physical appearance before officer).
+   Faceless scheme extended to more proceedings.
+
+8. TDS RATIONALIZATION
+   Several TDS threshold increases to reduce compliance burden:
+   Senior citizen interest TDS threshold: Rs.50,000 → Rs.1,00,000 (Section 194A/Section 393)
+   TCS on LRS (Liberalized Remittance Scheme): Simplified to flat 2% (from 5%/20%)
+   Overseas tour package TCS: Flat 2% (from 5%/20%)
+
+9. SECURITIES TRANSACTION TAX (STT) — NO CHANGE
+   STT rates unchanged from Budget 2024 levels.
+   STT on equity delivery: 0.1% on both buy and sell
+   STT on options: 0.02% on premium
+
+============================
+IT ACT 2025 — TRANSITION HIGHLIGHTS
+============================
+
+What changed from April 1, 2026 (structural, not rate changes):
+
+Concept of "Tax Year" (TY):
+  Old: "Previous Year" for earning + "Assessment Year" for filing
+  New: Single "Tax Year" — Tax Year 2026-27 = income earned April 2026 to March 2027
+  Filing for Tax Year 2026-27: in 2027 (i.e., ITR for income earned in 2026-27, filed in 2027)
+  For FY 2025-26 (AY 2026-27): ITR filed in 2026 using OLD act provisions
+
+Section number changes (see tds_changes_income_tax_act_2025.txt for TDS section mapping):
+  80C → Section 123
+  80D → Section 126
+  192 → Section 392
+  234B → Section 424
+  234C → Section 425
+  87A → Clause 156 / Section 89A
+
+Transitional rule for salary:
+  Salary paid up to March 31, 2026: Section 192 (old act)
+  Salary paid from April 1, 2026: Section 392 (new act)
+  The "date of payment" governs, not the month of accrual.
+
+============================
+WHAT DID NOT CHANGE IN BUDGET 2026
+============================
+
+- Income tax slab rates (both regimes)
+- Section 87A rebate limits (Rs.12,500 old / Rs.60,000 new)
+- Capital gains tax rates (no change from Budget 2024 levels)
+- 80C limit: Rs.1,50,000 (unchanged since 2014)
+- HRA exemption: Unchanged
+- Standard deduction: Rs.50,000 (old) / Rs.75,000 (new) — unchanged from Budget 2025
+- Home loan deduction: Rs.2 lakh (Section 24b) — unchanged
+- PPF, Sukanya Samriddhi, NSC rates: Unchanged
+
+============================
+BUDGET 2026-27 EXPENDITURE CONTEXT
+============================
+
+Total Budget size: Approximately Rs.50 lakh crore (marking 100 years of India's budget)
+GDP growth target FY 2026-27: 7% (nominal), 6.5% real
+Fiscal deficit target: 4.4% of GDP (down from 4.9% in FY 2025-26)
+Capital expenditure: Focus on infrastructure, defense, digital India
+
+Tax-to-GDP ratio: Target ~11.5% (direct + indirect taxes)
+Direct tax collections FY 2025-26: Rs.21-22 lakh crore (estimated)

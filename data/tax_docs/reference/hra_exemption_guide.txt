@@ -1,6 +1,10 @@
 HRA EXEMPTION GUIDE — FY 2025-26 AND FY 2026-27
-Section 10(13A) of Income Tax Act, 1961 (old regime only)
-Under IT Act 2025: Same provision carried forward, old regime only
+Section 10(13A) of Income Tax Act, 1961 / IT Act 2025 (old regime only)
+
+IMPORTANT: The list of "metro cities" (qualifying for 50% HRA) CHANGED from FY 2026-27:
+  FY 2025-26 (AY 2026-27): Only 4 metro cities qualify for 50%
+  FY 2026-27 (Tax Year 2026-27, from April 1, 2026): 8 cities qualify for 50%
+  See "Metro City List" section below for details.
 
 ============================
 WHO CAN CLAIM HRA
@@ -30,21 +34,30 @@ HRA exempt = MINIMUM of the following three:
 (c) 50% of Basic Salary (if residing in Metro city)
     OR 40% of Basic Salary (if residing in Non-Metro city)
 
-Metro cities: Delhi, Mumbai, Chennai, Kolkata (ONLY these four)
-All other cities including Bengaluru, Hyderabad, Pune, Ahmedabad = Non-metro (40%)
+Metro cities (50% bracket):
+  FY 2025-26: Delhi, Mumbai, Chennai, Kolkata (ONLY these four — IT Rules 1962)
+  FY 2026-27 onwards: Delhi, Mumbai, Chennai, Kolkata + Bengaluru, Hyderabad, Pune, Ahmedabad
+                       (8 cities — IT Rules 2026, effective April 1, 2026)
+All other cities: 40%
 
 ============================
 EXAMPLE CALCULATION
 ============================
 
-Assume: Bengaluru (non-metro), Basic salary Rs. 8,00,000/year, HRA received Rs. 3,00,000/year, Rent paid Rs. 2,40,000/year (Rs. 20,000/month)
+Assume: Bengaluru, Basic salary Rs. 8,00,000/year, HRA received Rs. 3,00,000/year, Rent paid Rs. 2,40,000/year
 
+FY 2025-26 (Bengaluru = non-metro, 40%):
 (a) Actual HRA = Rs. 3,00,000
 (b) Rent paid – 10% of basic = Rs. 2,40,000 – Rs. 80,000 = Rs. 1,60,000
-(c) 40% of basic (non-metro) = Rs. 3,20,000
+(c) 40% of basic = Rs. 3,20,000
+HRA exempt = Minimum = Rs. 1,60,000 | Taxable HRA = Rs. 1,40,000
 
-HRA exempt = Minimum of Rs. 3,00,000, Rs. 1,60,000, Rs. 3,20,000 = Rs. 1,60,000
-Taxable HRA = Rs. 3,00,000 – Rs. 1,60,000 = Rs. 1,40,000
+FY 2026-27 onwards (Bengaluru = metro, 50% under IT Rules 2026):
+(a) Actual HRA = Rs. 3,00,000
+(b) Rent paid – 10% of basic = Rs. 2,40,000 – Rs. 80,000 = Rs. 1,60,000
+(c) 50% of basic = Rs. 4,00,000
+HRA exempt = Minimum = Rs. 1,60,000 | Taxable HRA = Rs. 1,40,000
+(No difference in this example since (b) is the binding constraint regardless)
 
 ============================
 DOCUMENTATION REQUIRED
