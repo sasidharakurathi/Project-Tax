@@ -77,6 +77,30 @@ phase is a shippable vertical slice that keeps the app runnable.
 - [ ] Security: 2FA (django-otp), RBAC, field-level PII encryption, backups
 - [ ] Plotly/Chart.js analytics; full integration test suite
 
+## Phase 6 — Privacy-First Local AI
+The AbstractProvider interface (Phase 3) is already in place — adding a local
+provider is a new file under `apps/aiassistant/providers/`, no core changes.
+
+- [ ] **Ollama provider**: OpenAI-compatible local API; auto-detect running
+      instance at `localhost:11434`; model list pulled live from Ollama API
+- [ ] **llama.cpp / LM Studio provider**: OpenAI-compatible endpoint support
+      (same provider class as Ollama, configurable base URL)
+- [ ] **Hardware benchmark**: one-click test that measures tokens/sec on the
+      user's machine for a set of candidate models; stores results in DB
+- [ ] **Model recommender**: based on benchmark + RAM available (8/16/32 GB),
+      suggest the best model that fits (e.g. Llama 3.2 3B on 8 GB CPU,
+      Mistral 7B Q4 on 16 GB, Qwen2.5 14B on 32 GB)
+- [ ] **Model manager UI**: install / remove / switch active model,
+      temperature + context-length sliders, preset profiles
+      (Fast / Balanced / Accurate)
+- [ ] **Provider switcher**: settings page lets the user choose Gemini (cloud)
+      or local (Ollama/llama.cpp) per session or as default; fallback chain
+      if local model is unavailable
+- [ ] **Privacy mode**: when local provider is active, no data leaves the
+      machine; UI badge confirms "running locally"
+- [ ] **RAG on local embeddings**: replace sentence-transformers with a
+      llama.cpp-served embedding model so the entire RAG pipeline is offline
+
 ## Cross-cutting (continuous)
 - Type hints everywhere; ruff + mypy in CI
 - Audit logging on every significant action
