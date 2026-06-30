@@ -1,12 +1,13 @@
 """
-Seed configurable tax law for FY 2024-25 and FY 2025-26 (both regimes).
+Seed configurable tax law for FY 2024-25, FY 2025-26, and FY 2026-27 (both regimes).
 
 This is the canonical example of "tax law as data". Re-running is idempotent
 (``update_or_create``). When the next Finance Act lands, an admin updates these
 rows (or adds a new FY) — no application code changes.
 
-Figures sourced from the Finance Act 2024 (FY 2024-25) and Finance Act 2025
-(FY 2025-26). Verify against the latest CBDT notifications before filing.
+Figures sourced from the Finance Act 2024 (FY 2024-25), Finance Act 2025
+(FY 2025-26), and Finance Act 2026 (FY 2026-27). Budget 2026 made no changes
+to income tax slabs or rebates; FY 2026-27 rules are identical to FY 2025-26.
 """
 from __future__ import annotations
 
@@ -65,12 +66,13 @@ DEDUCTIONS = [
 
 
 class Command(BaseCommand):
-    help = "Seed FY 2024-25 and FY 2025-26 tax slabs, rates, rebates and limits."
+    help = "Seed FY 2024-25, FY 2025-26, and FY 2026-27 tax slabs, rates, rebates and limits."
 
     @transaction.atomic
     def handle(self, *args: object, **options: object) -> None:
         fy_2024 = self._fy("2024-25", "2025-26", date(2024, 4, 1), date(2025, 3, 31))
         fy_2025 = self._fy("2025-26", "2026-27", date(2025, 4, 1), date(2026, 3, 31))
+        fy_2026 = self._fy("2026-27", "2027-28", date(2026, 4, 1), date(2027, 3, 31))
 
         # --- FY 2024-25 ---
         self._slabs(fy_2024, Regime.NEW, NEW_SLABS_2024_25)
@@ -96,8 +98,21 @@ class Command(BaseCommand):
         )
         self._deductions(fy_2025)
 
+        # --- FY 2026-27 ---
+        # Budget 2026 made no changes to income tax slabs or rebates.
+        self._slabs(fy_2026, Regime.NEW, NEW_SLABS_2025_26)
+        self._old_regime_slabs(fy_2026)
+        self._surcharge(fy_2026, Regime.OLD, OLD_SURCHARGE)
+        self._surcharge(fy_2026, Regime.NEW, NEW_SURCHARGE)
+        self._params(
+            fy_2026,
+            std_new=75000, std_old=50000,
+            rebate_new=(1200000, 60000), rebate_old=(500000, 12500),
+        )
+        self._deductions(fy_2026)
+
         self.stdout.write(
-            self.style.SUCCESS("Seeded tax rules for FY 2024-25 and FY 2025-26.")
+            self.style.SUCCESS("Seeded tax rules for FY 2024-25, FY 2025-26, and FY 2026-27.")
         )
 
     # -- helpers -----------------------------------------------------------

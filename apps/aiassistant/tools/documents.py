@@ -20,14 +20,14 @@ from apps.aiassistant.tools.registry import tool
 def get_document_status(user) -> ToolResult:
     from apps.documents.models import Document, DocumentStatus, DocumentType
 
-    docs = list(Document.objects.filter(user=user).order_by("-uploaded_at"))
+    docs = list(Document.objects.filter(user=user).order_by("-created_at"))
 
     doc_list = [
         {
             "filename": d.original_filename,
             "type": d.doc_type,
             "status": d.status,
-            "uploaded_at": str(d.uploaded_at.date()),
+            "uploaded_at": str(d.created_at.date()),
         }
         for d in docs
     ]
@@ -90,7 +90,7 @@ def get_bank_accounts(user) -> ToolResult:
         )
         account_list.append({
             "bank": acc.bank_name,
-            "account_number": acc.account_number[-4:] if acc.account_number else "—",
+            "account_number": acc.account_number_last4 or "—",
             "transaction_count": stats["count"],
             "from_date": str(stats["earliest"]) if stats["earliest"] else "—",
             "to_date": str(stats["latest"]) if stats["latest"] else "—",

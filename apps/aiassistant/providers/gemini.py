@@ -33,6 +33,9 @@ def _backoff(attempt: int) -> float:
     return min(60.0, _BACKOFF_BASE * (2 ** attempt)) + random.uniform(-0.5, 0.5)
 
 
+_AFC_DISABLED = types.AutomaticFunctionCallingConfig(disable=True)
+
+
 def _make_config(
     system_prompt: str | None,
     tool: types.Tool | None,
@@ -40,6 +43,7 @@ def _make_config(
     kwargs: dict = {
         "system_instruction": system_prompt or "",
         "safety_settings": _SAFETY_OFF,
+        "automatic_function_calling": _AFC_DISABLED,
     }
     if tool:
         kwargs["tools"] = [tool]
@@ -172,22 +176,55 @@ class GeminiProvider(AbstractProvider):
         system_prompt: str | None = None,
         tools: list[dict] | None = None,
     ) -> ProviderResponse:
-        tool_obj = _build_tool(tools) if tools else None
-        config = _make_config(system_prompt, tool_obj)
-        parts = [
-            types.Part.from_function_response(
-                name=tc.name,
-                response={"result": tr["result"]},
-            )
-            for tc, tr in zip(tool_calls, tool_results)
-        ]
+        import json as _json
+
+        # Do NOT pass tools here — this is a synthesis-only call.
+        # We also avoid putting FunctionCall parts in the conversation history because
+        # gemma-4-31b-it will pattern-match them and emit more function calls instead
+        # of synthesising text. Instead we append the tool data as plain inline context
+        # to the original user question.
+        config = _make_config(system_prompt, None)
+
+        context_parts = []
+        for tc, tr in zip(tool_calls, tool_results):
+            result = tr.get("result", {})
+            if isinstance(result, dict):
+                summary = result.get("summary", "")
+                data = result.get("data")
+                if data:
+                    context_parts.append(
+                        f"[Tool: {tc.name}]\n{summary}\n{_json.dumps(data)[:1200]}"
+                    )
+                else:
+                    context_parts.append(f"[Tool: {tc.name}]\n{summary}")
+            else:
+                context_parts.append(f"[Tool: {tc.name}]\n{result}")
+
+        tool_context = "\n\n".join(context_parts)
+        augmented = (
+            f"{original_messages[-1]['content']}\n\n[Tool data]\n{tool_context}"
+        )
+
+        history = _to_contents(original_messages[:-1])
 
         for attempt in range(_MAX_RETRIES):
             try:
-                history = _to_contents(original_messages[:-1])
                 chat = self._client.chats.create(model=model_id, config=config, history=history)
-                chat.send_message(original_messages[-1]["content"])
-                response = chat.send_message(parts)
+                response = chat.send_message(augmented)
+                if response.function_calls:
+                    # Model still wants to call tools despite no tool config — fall back
+                    # to returning the tool summary strings directly.
+                    summaries = [
+                        (tr.get("result") or {}).get("summary", "")
+                        if isinstance(tr.get("result"), dict)
+                        else str(tr.get("result", ""))
+                        for tr in tool_results
+                    ]
+                    return ProviderResponse(
+                        content="\n\n".join(s for s in summaries if s)
+                        or "Could not generate a response. Please try again.",
+                        model_used=model_id,
+                    )
                 return ProviderResponse(content=response.text or "", model_used=model_id)
             except Exception as exc:
                 err = str(exc).lower()

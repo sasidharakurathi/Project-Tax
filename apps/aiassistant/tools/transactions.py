@@ -53,7 +53,7 @@ def get_transactions(
     if category_slug:
         qs = qs.filter(category__slug=category_slug)
     if keyword:
-        qs = qs.filter(narration__icontains=keyword)
+        qs = qs.filter(description__icontains=keyword)
 
     total_credit = qs.aggregate(s=Sum("credit"))["s"] or 0
     total_debit = qs.aggregate(s=Sum("debit"))["s"] or 0
@@ -62,7 +62,7 @@ def get_transactions(
     txns = [
         {
             "date": str(t.transaction_date),
-            "narration": t.narration[:80],
+            "narration": t.description[:80],
             "credit": float(t.credit),
             "debit": float(t.debit),
             "category": t.category.name if t.category else "Uncategorized",
